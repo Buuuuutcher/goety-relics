@@ -1,0 +1,8 @@
+#!/bin/sh
+while read -r local_ref local_id remote_ref remote_id; do
+    if [ "$remote_ref" = refs/heads/main ]; then
+        echo "Use a pull request for main. Direct pushes are disabled in this checkout." >&2
+        exit 1
+    fi
+done
+exit 0

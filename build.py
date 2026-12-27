@@ -1,6 +1,6 @@
 """Build Goety Relics from stable Java 17 sources and static Forge resources."""
 from pathlib import Path
-import argparse, hashlib, json, os, shutil, subprocess, tempfile, tomllib, zipfile
+import argparse, hashlib, json, os, re, shutil, subprocess, tempfile, tomllib, zipfile
 
 root = Path(__file__).resolve().parent
 src = root / "src/main"
@@ -11,13 +11,14 @@ parser.add_argument("--output", type=Path, help="Output JAR path")
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--compile", action="store_true", help="Compile without packaging")
 mode.add_argument("--test-only", action="store_true", help="Run standalone Java tests without Forge")
+mode.add_argument("--resources-only", action="store_true", help="Check assets and recipes without Forge")
 args = parser.parse_args()
 if not __debug__:
     parser.error("Run Python without -O so validation is enabled.")
 local = root / "build.local.toml"
 config = tomllib.loads(local.read_text("utf-8-sig")) if local.exists() else {}
 javac = config.get("javac") or shutil.which("javac")
-if not javac:
+if not javac and not args.resources_only:
     parser.error("Add a JDK 17+ to PATH or set javac in build.local.toml.")
 compiler = [javac, "-J-Duser.language=en", "--release", "17", "-encoding", "UTF-8", "-proc:none"]
 if args.test_only:
@@ -32,23 +33,24 @@ if args.test_only:
             subprocess.run([java, "-ea", "-cp", tmp, "goetyrelics." + test.stem], check=True)
     raise SystemExit(0)
 
-mods = args.mods or config.get("mods")
-libs = args.libraries or config.get("libraries")
-if not mods or not libs:
-    parser.error("Provide --mods and --libraries or set both in build.local.toml.")
-mods, libs = Path(mods), Path(libs)
-cp = []
-for line in (root / "libraries.txt").read_text("utf-8").splitlines():
-    if line and not line.startswith("#"):
-        lib = libs / line
-        if not lib.is_file():
-            raise FileNotFoundError(lib)
-        cp.append(str(lib))
-for pattern in ("*goety-2.5*.jar", "curios-forge*.jar", "*goeticlegacy*.jar","*goety_ladder*.jar","*twilightforest-1.20*.jar"):
-    matches = list(mods.glob(pattern))
-    if len(matches) != 1:
-        raise RuntimeError((pattern, matches))
-    cp.append(str(matches[0]))
+if not args.resources_only:
+    mods = args.mods or config.get("mods")
+    libs = args.libraries or config.get("libraries")
+    if not mods or not libs:
+        parser.error("Provide --mods and --libraries or set both in build.local.toml.")
+    mods, libs = Path(mods), Path(libs)
+    cp = []
+    for line in (root / "libraries.txt").read_text("utf-8").splitlines():
+        if line and not line.startswith("#"):
+            lib = libs / line
+            if not lib.is_file():
+                raise FileNotFoundError(lib)
+            cp.append(str(lib))
+    for pattern in ("*goety-2.5*.jar", "curios-forge*.jar", "*goeticlegacy*.jar","*goety_ladder*.jar","*twilightforest-1.20*.jar"):
+        matches = list(mods.glob(pattern))
+        if len(matches) != 1:
+            raise RuntimeError((pattern, matches))
+        cp.append(str(matches[0]))
 resources = src / "resources"
 files = {f.relative_to(resources).as_posix(): f.read_bytes() for f in resources.rglob("*") if f.is_file()}
 meta = tomllib.loads(files["META-INF/mods.toml"].decode())
@@ -67,13 +69,14 @@ default = f"build/libs/goetyrelics-forge-1.20.1-{mod['version']}.jar"
 out = args.output or root / config.get("output", default)
 if out.suffix.lower() != ".jar":
     parser.error("Expected a .jar output path")
-with tempfile.TemporaryDirectory(prefix="GoetyRelics-") as tmp:
-    subprocess.run([*compiler, "-cp", os.pathsep.join(cp), "-d", tmp,
-                    *sorted((src/"java").rglob("*.java"))], check=True)
-    if args.compile:
-        raise SystemExit(0)
-    for f in Path(tmp).rglob("*.class"):
-        files[f.relative_to(tmp).as_posix()] = f.read_bytes()
+if not args.resources_only:
+    with tempfile.TemporaryDirectory(prefix="GoetyRelics-") as tmp:
+        subprocess.run([*compiler, "-cp", os.pathsep.join(cp), "-d", tmp,
+                        *sorted((src/"java").rglob("*.java"))], check=True)
+        if args.compile:
+            raise SystemExit(0)
+        for f in Path(tmp).rglob("*.class"):
+            files[f.relative_to(tmp).as_posix()] = f.read_bytes()
 def read(n):
     return json.loads(files[n])
 for n,b in files.items():
@@ -83,8 +86,12 @@ for n,b in files.items():
     if n.endswith(".class"):
         assert all(a not in b for a in (b"dev/latvian/",b"com/k1sak1/",b"net/v_black_cat/")),n
 mixins = read("goetyrelics.mixins.json")
+declarations = {name for f in (src / "java/goetyrelics/mixin").glob("*.java")
+                for name in re.findall(r"\b(?:class|interface)\s+(\w+)", f.read_text("utf8"))}
 for k in mixins["mixins"] + mixins.get("client", []):
-    assert "goetyrelics/mixin/"+k+".class" in files
+    assert k in declarations, k
+    if not args.resources_only:
+        assert "goetyrelics/mixin/"+k+".class" in files
 recipes={Path(n).stem:read(n) for n in files if n.startswith("data/goetyrelics/recipes/")}
 optional = dict.fromkeys("veil eclipse caldera barrage skip".split(),"goetyawaken")
 optional["heart"]="goetydelight"
@@ -135,6 +142,9 @@ for lang in ("zh_cn","en_us"):
     names=read("assets/goetyrelics/lang/"+lang+".json")
     assert names["itemGroup.goetyrelics"]
     assert all("effect.goetyrelics."+key in names for key in effects)
+if args.resources_only:
+    print(f"Validated {len(recipes)} recipes, Curios slots, translations, textures and Mixin sources.")
+    raise SystemExit(0)
 out.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(out,"w",8) as jar:
     for name,b in sorted(files.items()):
