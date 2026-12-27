@@ -1,4 +1,4 @@
-"""Validate the staged Goety Relics tree, optionally commit it and sync main."""
+"""Validate the staged Goety Relics tree, optionally commit it and open or update a PR."""
 import argparse
 from pathlib import Path
 import re
@@ -7,17 +7,14 @@ import subprocess
 import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parent
-ORIGIN = "https://github.com/Buuuuutcher/goety-relics.git"
+import review
+from review import ROOT, git
+
 PRIVATE = re.compile(
     rb"(?i)(?:github_pat_[a-z0-9_]{25,}|gh[pousr]_[a-z0-9]{30,}|"
     rb"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|https?://[^/\s:]+:[^/\s]+@|"
     rb"[a-z]:[\\/]+(?:users|mc)[\\/]|/(?:home|users)/[^/\s]+/)"
 )
-
-
-def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT).decode("utf-8").strip()
 
 
 def check_files(folder):
@@ -45,6 +42,8 @@ def validate(tree):
         build = [sys.executable, "-B", "-X", "utf8", "build.py"]
         subprocess.run([*build, "--test-only"], cwd=folder, check=True)
         subprocess.run([*build, "--output", "build/check.jar"], cwd=folder, check=True)
+        subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests",
+                        "-p", "test_*.py"], cwd=folder, check=True)
     if git("write-tree") != tree:
         raise SystemExit("The index changed during validation. Review the changes and retry.")
 
@@ -52,15 +51,22 @@ def validate(tree):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("-m", "--message", help="Commit already staged changes after validation")
-    parser.add_argument("--push", action="store_true", help="Push the checked commit to origin/main")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--start", metavar="TASK", help="Create codex/TASK from current main")
+    action.add_argument("--push", action="store_true", help="Push the task branch and open or update a PR")
+    action.add_argument("--status", action="store_true", help="Show CI and review links")
+    action.add_argument("--finish", metavar="REVIEWED_SHA", help="Merge the reviewed PR after CI")
     args = parser.parse_args()
+    if args.message and (args.start or args.status or args.finish):
+        parser.error("Only --push may be combined with a commit message.")
+    if args.start:
+        return review.start(args.start)
+    if args.status or args.finish:
+        return review.inspect_pr(args.finish)
+    if args.message or args.push:
+        review.branch()
     if args.push:
-        if git("branch", "--show-current") != "main":
-            parser.error("Push requires main.")
-        if git("remote", "get-url", "--push", "--all", "origin") != ORIGIN:
-            parser.error("Unexpected origin push URL.")
-        if git("remote", "get-url", "origin") != ORIGIN:
-            parser.error("Unexpected origin fetch URL.")
+        review.project()
     changed = git("diff", "--cached", "--name-only")
     if changed and args.push and not args.message:
         parser.error("Staged changes need a commit message before pushing.")
@@ -75,14 +81,7 @@ def main():
     if args.message:
         print(git("commit", "-m", args.message).splitlines()[0], flush=True)
     if args.push:
-        commit = git("rev-parse", "HEAD")
-        if git("rev-parse", commit + "^{tree}") != tree:
-            raise SystemExit("HEAD differs from the validated tree.")
-        git("push", "origin", commit + ":refs/heads/main")
-        remote = git("ls-remote", "--exit-code", "origin", "refs/heads/main").split()[0]
-        if remote != commit:
-            raise SystemExit("Remote main differs from the checked commit.")
-        print("Verified origin/main", remote)
+        review.push(tree)
 
 
 if __name__ == "__main__":

@@ -27,18 +27,25 @@ python build.py
 
 也可以直接传入 `--mods` 和 `--libraries`。默认在 `build/libs/` 生成带版本号的 JAR 及 `manifest.json`，其中包含 SHA-256 和联动物品清单。使用 `--output` 可指定目标 JAR，使用 `--compile` 可仅编译。构建不会启动游戏。
 
-## 提交与同步
+## 开发分支与审查
 
-先运行 `git status`，按文件暂存本次变更，用 `git diff --cached` 检查内容。影响玩法的改动记入 [CHANGELOG.md](CHANGELOG.md) 的 Unreleased 区域。提交说明可使用 `feat`、`fix`、`docs`、`build` 等前缀。
+本仓库的同步工具使用 GitHub CLI 和原仓库的 HTTPS 地址。安装 GitHub CLI 后运行 `gh auth login`。若使用便携版本，在本地 Git 配置中将 `relics.ghPath` 指向可执行文件。首次克隆后可执行 `git config --local core.hooksPath .githooks` 启用本机 main 直推拦截。
 
-| 命令 | 操作 |
+| 操作 | 命令 |
 | --- | --- |
-| `python maintain.py` | 检查暂存区，在临时目录运行独立测试并完整构建 |
-| `python maintain.py -m "fix: 修正饰品触发条件"` | 检查通过后提交暂存区的变更 |
-| `python maintain.py -m "fix: 修正饰品触发条件" --push` | 通过检查后提交，推送到原仓库的 main 并回读提交号 |
-| `python maintain.py --push` | 重新检查并推送已有提交，适用于提交成功后网络中断的情况 |
+| 从干净的 main 创建任务分支 | `python maintain.py --start fix-relic` |
+| 暂存本次修改并检查差异 | `git add -- 文件路径` 和 `git diff --cached` |
+| 仅验证暂存区 | `python maintain.py` |
+| 检查、提交并创建或更新 PR | `python maintain.py -m "fix: 修正饰品触发条件" --push` |
+| 网络中断后重试已提交内容 | `python maintain.py --push` |
+| 查看当前提交、CI 和审查链接 | `python maintain.py --status` |
+| 确认审查通过后合并并快进本地 main | `python maintain.py --finish 完整提交号` |
 
-推送前核对待推送的提交，确保具备原仓库的写入权限。同步工具只支持原仓库的 HTTPS 地址和 main 分支。分支开发或使用派生仓库时，可照常用 Git 提交和推送。工具不会自动暂存文件、强制推送、发布 Release 或改动游戏实例。
+本机在临时目录测试暂存区并完成 Forge 构建。GitHub Actions 在 PR 上用只读权限执行独立测试与资源检查，无需上传游戏或第三方模组。玩法变更记入 [CHANGELOG.md](CHANGELOG.md) 的 Unreleased 区域。
+
+由当前开发者自行检查 `git diff origin/main...HEAD` 及关联逻辑。发现问题后在原分支修复并重复检查。传入完整提交号表示已完成该版本的本地自审，无需连接云端 AI 审查。脚本检查本地构建记录、最新提交、云端测试及待处理的变更请求。仅改文档或工具时跳过游戏部署。
+
+本机可以在 Git 的本地配置中设置 `relics.deployScript`，指向仓库外由维护者管理的部署脚本。合并涉及 `src/main` 的改动并核验主分支后，工具用 Python 调用该脚本，参数为合并提交号和 `--apply`。其他克隆默认不部署。部署中断时先核对已合并的提交，修复原因后单独重试部署，无需重新合并。发行版需单独发布。
 
 ## 代码与资源
 
