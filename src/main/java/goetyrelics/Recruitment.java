@@ -25,7 +25,8 @@ public final class Recruitment {
 
     private static int rank(LivingEntity owner) {
         if (!(owner instanceof ServerPlayer player)) return 0;
-        if (Seven.has(player,"legion") || Seven.has(player,"mandate")) return Mustering.STANDARD;
+        if (Seven.has(player,"mandate")) return Mustering.MANDATE;
+        if (Seven.has(player,"legion")) return Mustering.STANDARD;
         return Seven.has(player,"muster") ? Mustering.SIGNET : 0;
     }
 
@@ -36,11 +37,45 @@ public final class Recruitment {
         finally { if (prev == null) TRAINING.remove(); else TRAINING.set(prev); }
     }
 
-    public static int armor(Summoned mob, int original) {
+    // A transient receipt for this spawn, never serialized. Vanilla's own enchants and
+    // subclass weapons (e.g. skeleton bows) are assigned after Summoned.spawnArmor.
+    public record Issue(int rank, int threshold, int emptySlots, boolean training) {}
+    public interface Carrier {
+        Issue goetyrelics$takeIssue(boolean training);
+    }
+    public static Issue begin(Summoned mob) {
         Training training = mob instanceof AbstractIllagerServant ? TRAINING.get() : null;
-        int rank = training != null && training.mob() == mob ? training.rank() : rank(mob.getTrueOwner());
-        if (rank == 0) return original;
-        return Mustering.armor(rank,original,mob.m_217043_().m_188503_(100));
+        boolean trained = training != null && training.mob() == mob;
+        LivingEntity owner = mob.getTrueOwner();
+        int tier = trained ? training.rank() : rank(owner);
+        if (tier == 0) return null;
+        int empty = 0;
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if (mob.m_6844_(slot).m_41619_()) empty |= 1 << slot.ordinal();
+        }
+        double luck = owner == null ? 0 : owner.m_21133_(Attributes.f_22286_);
+        return new Issue(tier, Mustering.upgradeThreshold(tier,owner != null,luck), empty, trained);
+    }
+    public static int armor(Summoned mob, Issue issue, int original) {
+        if (issue == null || original >= 4) return original;
+        return Mustering.armor(original,issue.threshold(),mob.m_217043_().m_188503_(Mustering.SCALE));
+    }
+
+    static void finish(Summoned mob, boolean trained) {
+        if (!(mob instanceof Carrier carrier)) return;
+        Issue issue = carrier.goetyrelics$takeIssue(trained);
+        if (issue == null || issue.rank() < Mustering.STANDARD) return;
+        for (EquipmentSlot slot : EquipmentSlot.values()) {
+            if ((issue.emptySlots() & (1 << slot.ordinal())) == 0) continue;
+            ItemStack stack = mob.m_6844_(slot);
+            if (stack.m_41619_() || stack.m_41793_() || !stack.getAllEnchantments().isEmpty()) continue;
+            Arsenal.apply(stack, slot, issue.rank(), mob.m_217043_());
+        }
+    }
+
+    static void converted(net.minecraftforge.event.entity.living.LivingConversionEvent.Post event) {
+        if (event.getOutcome() instanceof AbstractIllagerServant mob && !mob.m_9236_().m_5776_())
+            finish(mob, true);
     }
 
     public static void arm(Summoned mob, RandomSource rng) {

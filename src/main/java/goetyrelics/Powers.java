@@ -36,6 +36,7 @@ public final class Powers {
   bus.addListener(EventPriority.HIGH,Powers::swap);
   bus.addListener(EventPriority.LOWEST,Powers::food);
   bus.addListener(EventPriority.LOWEST,Powers::spawn);
+  bus.addListener(EventPriority.LOWEST,Recruitment::converted);
   bus.addListener(EventPriority.LOWEST,Powers::beginUse);
   bus.addListener(EventPriority.LOWEST,Powers::casting);
   bus.addListener(Powers::living);
@@ -261,6 +262,7 @@ public final class Powers {
   // WandResults brackets the actual spell result, not the charging period.
   // MOB_SUMMONED alone is ambiguous: altar rituals and brews use it too.
   if(q instanceof Summoned pet && !e.loadedFromDisk() && pet.f_19797_==0 && pet.getTrueOwner() instanceof ServerPlayer master){
+   Recruitment.finish(pet,false);
    var st=players.get(master);
    if(st!=null && st.focusResultTick==now(master))Recruitment.focus(pet);
   }

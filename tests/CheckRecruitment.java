@@ -5,23 +5,38 @@ public final class CheckRecruitment {
         if (!ok) throw new AssertionError();
     }
     public static void main(String[] args) {
-        for(int rank=0;rank<=2;rank++) {
-            int[] counts=new int[5];
+        int[] rates={0,20,35,50}, diamonds={0,16,28,40};
+        int[][] enchants={{100,0,0,0},{100,0,0,0},{70,30,0,0},{40,30,15,15}};
+        for(int rank=0;rank<=3;rank++) {
+            int[] counts=new int[4];
             int weapons=0;
             for(int roll=0;roll<100;roll++) {
-                counts[Mustering.armor(rank,0,roll)]++;
+                counts[Mustering.bonus(rank,roll).ordinal()]++;
                 if(Mustering.offerWeapon(rank,true,roll))weapons++;
                 check(!Mustering.offerWeapon(rank,false,roll));
-                for(int original=0;original<=4;original++) {
-                    int result=Mustering.armor(rank,original,roll);
-                    check(result>=original && result<=4);
-                    if(rank==0) check(result==original);
-                }
             }
-            int[][] expected={{100,0,0,0,0},{0,28,28,28,16},{0,22,22,22,34}};
-            check(Arrays.equals(counts,expected[rank]));
-            check(weapons==(rank==0?0:40));
-            System.out.println(Arrays.toString(counts)+" weapon "+weapons);
+            check(Arrays.equals(counts,enchants[rank]));
+            check(weapons==rates[rank] && weapons<=50);
+            check(Mustering.diamond(rank)==diamonds[rank] && diamonds[rank]<=40);
+            System.out.println("rank "+rank+" enchant "+Arrays.toString(counts)+" weapon "+weapons);
+            if(rank==0)continue;
+            for(double luck:new double[]{-1024,-1,0,1,5,8.1,10,1024}) {
+                int threshold=Mustering.upgradeThreshold(rank,true,luck);
+                int[] armor=new int[5];
+                for(int roll=0;roll<Mustering.SCALE;roll++) {
+                    int tier=Mustering.armor(0,threshold,roll);
+                    armor[tier]++;
+                    check(Mustering.armor(3,threshold,roll)>=3);
+                    check(Mustering.armor(4,threshold,roll)==4);
+                }
+                check(armor[0]==0 && armor[4]==threshold);
+                check(Math.abs(armor[1]-armor[3])<=1);
+                double step=Math.max(0,Math.min(0.5,0.095+luck*0.05));
+                double natural=Math.pow(step,3)/2;
+                double total=natural+(1-natural)*armor[4]/Mustering.SCALE;
+                check(total<=0.40+1e-12 && Math.abs(total-diamonds[rank]/100.0)<0.0000011);
+                check(Mustering.upgradeThreshold(rank,false,luck)==Mustering.upgradeThreshold(rank,true,0));
+            }
         }
         for(int i=0;i<8;i++)check(Mustering.sacrifice((i&1)!=0,(i&2)!=0,(i&4)!=0)==(i==1));
         String m="goetyrelics:mandate";
