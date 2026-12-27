@@ -6,7 +6,11 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "New zombies, skeletons, their variants and trained illagers receive armor. Each empty slot has a 34% diamond roll, preserving higher native tiers. Eligible zombies still unarmed have a 40% chance of a sword (34% diamond, otherwise iron)."
+      "text": "New zombie and skeleton servants, their variants and trained illagers receive armor. Each empty armor slot rolls 40% for diamond.$(br)Eligible unarmed zombies have a 50% chance to receive a sword (40% diamond, otherwise iron)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Each newly issued, unenchanted weapon or armor piece rolls separately. 30% grant one level I enchantment, 15% one level II, and 15% two compatible level I enchantments. If no pair fits, keep one."
     },
     {
       "type": "patchouli:text",

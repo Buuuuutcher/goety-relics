@@ -108,9 +108,10 @@
   "info.goetyrelics.frames": "§5幽魂追击可穿墙，最快 0.4 秒命中，无视受击无敌帧。",
   "entity.goetyrelics.pursuit": "幽魂之手",
   "tip.goetyrelics.recruit.armor": "§5新召唤的僵尸、骷髅及其变种和受训灾厄村民自动配甲。",
-  "tip.goetyrelics.recruit.signet": "§5每个空护甲槽有 §616%§5 的钻石升级机会。",
-  "tip.goetyrelics.recruit.standard": "§5每个空护甲槽有 §634%§5 的钻石升级机会。",
-  "tip.goetyrelics.recruit.weapon": "§5可持武器的僵尸仆从仍空手时，§640%§5 概率补发铁剑或钻石剑。",
+  "tip.goetyrelics.recruit.diamond": "§5每个空护甲槽与每把补发的剑独立判定，钻石率 §6%s§5。",
+  "tip.goetyrelics.recruit.weapon": "§5可持武器的僵尸仆从仍空手时，§6%s§5 概率补发一把剑。",
+  "tip.goetyrelics.recruit.enchant.legion": "§5新配发的未附魔护甲和武器每件有 §630%§5 概率获得一条Ⅰ级附魔。",
+  "tip.goetyrelics.recruit.enchant.mandate": "§5新配发的未附魔护甲和武器每件独立附魔：§630%§5 单Ⅰ、§615%§5 单Ⅱ、§615%§5 双Ⅰ。",
   "tip.goetyrelics.recruit.xp": "§5立即收取你和仆从击杀所得经验。配发装备换下不返还。",
   "tip.goetyrelics.recruit.kill": "§5直属仆从击杀敌怪时，自身恢复 §62§5 点生命。",
   "tip.goetyrelics.recruit.invul": "§5仆从攻击命中时，目标受击无敌时间减少 §62§5 刻。"

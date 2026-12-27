@@ -55,8 +55,10 @@ final class FusionStyle {
  static String key(ItemStack s){return net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.m_41720_()).m_135815_();}
  static void armyTooltip(String k,List<Component> lines){
   lines.add(Component.m_237115_("tip.goetyrelics.recruit.armor"));
-  lines.add(Component.m_237115_("tip.goetyrelics.recruit."+("muster".equals(k)?"signet":"standard")));
-  lines.add(Component.m_237115_("tip.goetyrelics.recruit.weapon"));
+  int rank="mandate".equals(k)?Mustering.MANDATE:"legion".equals(k)?Mustering.STANDARD:Mustering.SIGNET;
+  lines.add(Component.m_237110_("tip.goetyrelics.recruit.diamond",Mustering.diamond(rank)+"%"));
+  lines.add(Component.m_237110_("tip.goetyrelics.recruit.weapon",Mustering.weapon(rank)+"%"));
+  if(rank>=Mustering.STANDARD)lines.add(Component.m_237115_("tip.goetyrelics.recruit.enchant."+k));
   lines.add(Component.m_237115_("tip.goetyrelics.recruit.xp"));
   if("legion".equals(k))lines.add(Component.m_237115_("tip.goetyrelics.recruit.kill"));
   if(!"muster".equals(k)&&Recruitment.hasReduction())lines.add(Component.m_237115_("tip.goetyrelics.recruit.invul"));

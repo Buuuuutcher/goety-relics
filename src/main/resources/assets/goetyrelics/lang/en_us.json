@@ -108,9 +108,10 @@
   "info.goetyrelics.frames": "§5The hand passes through walls and ignores invulnerability frames. Earliest impact: 0.4s.",
   "entity.goetyrelics.pursuit": "Spectral Hand",
   "tip.goetyrelics.recruit.armor": "§5Equips new zombie and skeleton servants, their variants and trained illagers.",
-  "tip.goetyrelics.recruit.signet": "§5Each empty armor slot has a §616%§5 diamond upgrade roll.",
-  "tip.goetyrelics.recruit.standard": "§5Each empty armor slot has a §634%§5 diamond upgrade roll.",
-  "tip.goetyrelics.recruit.weapon": "§5Unarmed eligible zombies have a §640%§5 chance to receive an iron or diamond sword.",
+  "tip.goetyrelics.recruit.diamond": "§5Each empty armor slot and each bonus sword has a §6%s§5 diamond chance.",
+  "tip.goetyrelics.recruit.weapon": "§5Eligible unarmed zombies have a §6%s§5 chance to receive a sword.",
+  "tip.goetyrelics.recruit.enchant.legion": "§5Each new unenchanted armor piece or weapon has a §630%§5 chance for a level I enchantment.",
+  "tip.goetyrelics.recruit.enchant.mandate": "§5Each new unenchanted armor piece or weapon rolls §630%§5 for I, §615%§5 for II or §615%§5 for two I enchants.",
   "tip.goetyrelics.recruit.xp": "§5Instantly collect XP from your kills and theirs. Replaced issued gear is lost.",
   "tip.goetyrelics.recruit.kill": "§5Your servants heal §62§5 health when they kill a hostile mob.",
   "tip.goetyrelics.recruit.invul": "§5Servant hits reduce the target’s invulnerability by §62§5 ticks."
