@@ -42,3 +42,17 @@ class ReviewTests(unittest.TestCase):
     def test_main_is_not_a_task(self):
         with patch.object(review, "git", return_value="main"), self.assertRaises(SystemExit):
             review.branch()
+
+    def test_tools_only_skip_deployment(self):
+        with patch.object(review, "git", return_value="") as git, \
+                patch.object(review, "setting", return_value="configured"), \
+                patch.object(review.subprocess, "run") as run:
+            review.after_merge("base", "commit")
+            git.assert_called_once_with("diff", "--name-only", "base", "commit", "--", "src/main")
+            run.assert_not_called()
+
+    def test_deployment_script_cannot_come_from_pr(self):
+        with patch.object(review, "git", return_value="src/main/java/File.java"), \
+                patch.object(review, "setting", return_value=str(review.ROOT / "review.py")), \
+                self.assertRaises(SystemExit):
+            review.after_merge("base", "commit")

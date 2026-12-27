@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent
 REPO = "Buuuuutcher/goety-relics"
@@ -19,9 +20,13 @@ def require(ok, message):
         raise SystemExit(message)
 
 
-def api(path, *args):
+def setting(key):
     paths = git("config", "--local", "--list", "--name-only").splitlines()
-    cli = git("config", "--local", "relics.ghPath") if "relics.ghpath" in paths else shutil.which("gh")
+    return git("config", "--local", key) if key.lower() in paths else None
+
+
+def api(path, *args):
+    cli = setting("relics.ghPath") or shutil.which("gh")
     require(cli, "Install GitHub CLI or configure relics.ghPath locally.")
     result = subprocess.check_output([cli, "api", "--hostname", "github.com",
                                       f"repos/{REPO}/{path}", *args], cwd=ROOT)
@@ -85,6 +90,18 @@ def push(tree):
                  "-f", "title=" + git("log", "-1", "--format=%s"), "-f", "body=" + body)
     print(pr["html_url"], sha, flush=True)
     require(pr["head"]["sha"] == sha, "GitHub has not yet updated the PR head. Check --status.")
+    git("config", "--local", "relics.validated", sha)
+
+
+def after_merge(base, commit):
+    script = setting("relics.deployScript")
+    if not script or not git("diff", "--name-only", base, commit, "--", "src/main"):
+        print("No local deployment requested or no runtime changes.")
+        return
+    path = Path(script)
+    require(path.is_absolute() and path.is_file() and not path.resolve().is_relative_to(ROOT),
+            "Review the configured external deployment script.")
+    subprocess.run([sys.executable, "-B", "-X", "utf8", path, commit, "--apply"], check=True)
 
 
 def ready(pr, sha, base, runs, reviews):
@@ -123,8 +140,9 @@ def inspect_pr(reviewed=None):
     if not reviewed:
         return
     require(len(reviews) < 100 and len(comments) < 100, "Review pagination needs manual inspection.")
-    require(reviewed == sha == git("rev-parse", "HEAD") and not git("status", "--porcelain"),
-            "Expected the reviewed full HEAD SHA and a clean tree.")
+    require(reviewed == sha == git("rev-parse", "HEAD") == setting("relics.validated")
+            and not git("status", "--porcelain"),
+            "Expected the self-reviewed, locally validated full HEAD SHA and a clean tree.")
     git("fetch", "origin", "main")
     base = git("rev-parse", "origin/main")
     require(git("rev-parse", "main") == base == git("merge-base", base, sha),
@@ -139,3 +157,4 @@ def inspect_pr(reviewed=None):
     git("switch", "main")
     git("merge", "--ff-only", "origin/main")
     print("Verified main", result["sha"])
+    after_merge(base, result["sha"])
