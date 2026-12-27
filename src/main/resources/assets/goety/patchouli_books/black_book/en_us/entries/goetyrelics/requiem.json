@@ -1,0 +1,25 @@
+{
+  "name": "Scripture of Death",
+  "icon": "goetyrelics:requiem",
+  "category": "goety:goetyrelics/goeticlegacy",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Necromancy damage +125%. Necromantic servants deal +50% damage and take 25% less.$(br)You and nearby servants gain 20% max health and receive 50% more healing."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Non-boss undead with at most 2.5 times your max health stay neutral until attacked.$(br)Use in hand to toggle pursuit immunity."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Stores 40 excess undead healing and shares it each second with other injured undead servants within 32 blocks."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:requiem"
+    }
+  ],
+  "flag": "mod:goeticlegacy"
+}

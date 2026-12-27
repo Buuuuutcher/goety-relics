@@ -1,0 +1,16 @@
+{
+  "name": "驭灵之缰",
+  "icon": "goetyrelics:reins",
+  "category": "goety:goetyrelics/battle",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "骑乘任意生物时，坐骑获得速度 I 和抗性提升 I。坐骑受伤时，每5秒消耗1点灵魂能量，为其恢复2点生命。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:reins"
+    }
+  ]
+}

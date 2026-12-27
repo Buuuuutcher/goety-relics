@@ -1,0 +1,21 @@
+{
+  "name": "Eclipse Gauntlet of Many Arts",
+  "icon": "goetyrelics:eclipse",
+  "category": "goety:goetyrelics/goetyawaken",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Improves dagger and rapier backstabs. Broadsword attack speed +25%.$(br)Scythe and hammer attack speed +50%."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Melee reach +2 blocks.$(br)Every 3rd melee hit summons a pursuing hand for 75% of that hit.$(br)The hand passes through walls and ignores invulnerability frames. Earliest impact: 0.4s.$(br)Melee and ghost kills against hostiles yield ×1.5 souls.$(br)Critical hits count. A lethal hit saves a ready hand for the next nonlethal hit."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:eclipse"
+    }
+  ],
+  "flag": "mod:goetyawaken"
+}

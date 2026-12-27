@@ -1,0 +1,16 @@
+{
+  "name": "断层坠",
+  "icon": "goetyrelics:fault",
+  "category": "goety:goetyrelics/fusion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "地卜法术施法时间减半，原力使目标窒息，射岩牵引加快。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:fault"
+    }
+  ]
+}

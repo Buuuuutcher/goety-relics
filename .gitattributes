@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Keep packaged resources byte-for-byte identical to the deployed mod.
+src/main/resources/** -text
+*.png binary
+*.jar binary
+*.bbmodel -text

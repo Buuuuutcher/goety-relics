@@ -1,0 +1,16 @@
+{
+  "name": "Soulcaller's Bone Flute",
+  "icon": "goetyrelics:flute",
+  "category": "goety:goetyrelics/undead",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "With an empty main hand, sneak and look up for 1 second to recall followers within 32 blocks and clear their targets. Cooldown 20 seconds."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:flute"
+    }
+  ]
+}

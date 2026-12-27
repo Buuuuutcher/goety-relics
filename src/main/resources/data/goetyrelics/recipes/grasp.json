@@ -1,0 +1,33 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goetyrelics:claw"
+  },
+  "craftType": "forge",
+  "soulCost": 6,
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goetyrelics:bell"
+    },
+    {
+      "item": "goety:monstrous_core"
+    },
+    {
+      "item": "goety:mystic_core"
+    },
+    {
+      "item": "goety:dark_ingot"
+    },
+    {
+      "item": "goety:dark_ingot"
+    },
+    {
+      "item": "minecraft:nether_star"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:grasp"
+  }
+}

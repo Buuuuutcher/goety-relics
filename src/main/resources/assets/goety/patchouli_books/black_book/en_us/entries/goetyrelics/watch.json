@@ -1,0 +1,16 @@
+{
+  "name": "Cat's Eye Watch Bell",
+  "icon": "goetyrelics:watch",
+  "category": "goety:goetyrelics/fusion",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Warns of Illager Hunts and repels creepers and phantoms."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:watch"
+    }
+  ]
+}

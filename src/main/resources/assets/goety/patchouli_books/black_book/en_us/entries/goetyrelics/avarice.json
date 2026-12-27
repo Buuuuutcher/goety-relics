@@ -1,0 +1,16 @@
+{
+  "name": "Ring of Avarice",
+  "icon": "goetyrelics:avarice",
+  "category": "goety:goetyrelics/fusion",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Enchant with Wanting for spell and servant loot. Collect kill XP instantly.$(br)Salvages damageable drops for 10/20/40/80 soul energy by rarity.$(br)Sneak-use in hand to toggle salvage."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:avarice"
+    }
+  ]
+}

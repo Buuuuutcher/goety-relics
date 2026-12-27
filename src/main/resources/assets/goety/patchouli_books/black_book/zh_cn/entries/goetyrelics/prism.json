@@ -1,0 +1,16 @@
+{
+  "name": "万法棱镜",
+  "icon": "goetyrelics:prism",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "8 秒内切换施法学派，每层法术强效 +1、法术伤害 +10%，最多 3 层，持续 8 秒。$(br)无学派法术按不同法术区分。重复同学派只刷新切换窗口。增伤适用于自身的法术、魔法与元素伤害。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:prism"
+    }
+  ]
+}

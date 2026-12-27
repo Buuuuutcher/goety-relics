@@ -1,0 +1,25 @@
+{
+  "name": "Prison of Eternal Frost",
+  "icon": "goetyrelics:prison",
+  "category": "goety:goetyrelics/goety_revelation",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Frost servants last indefinitely. Frost spells take half as long to cast. Frost spells deal freezing damage and build frostbite.$(br)Fire ignites for 5 s. Frost quenches burning foes in a burst of steam."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "The target and enemies within 3 blocks take 25% extra damage. Cooldown 2 s.$(br)Full freeze seals for 5 s per 10 s per target. Bosses can still move."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Frost deals +25% while sealed and extends the seal once by 2 s.$(br)Melee shatters for +35%. Fire melts for +50% and splashes 60% of the hit within 5 blocks.$(br)Melting cannot trigger steam."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:prison"
+    }
+  ],
+  "flag": "mod:goety_revelation"
+}

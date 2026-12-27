@@ -1,0 +1,21 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:targeting_monocle"
+  },
+  "craftType": "magic",
+  "soulCost": 25,
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goety:illusion_robe"
+    },
+    {
+      "item": "goety:mystic_core"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:mirror"
+  }
+}

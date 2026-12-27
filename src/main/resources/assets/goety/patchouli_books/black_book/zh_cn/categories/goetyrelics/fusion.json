@@ -1,0 +1,7 @@
+{
+  "name": "饰品融合",
+  "description": "将两件遗饰炼为一件，腾出佩戴栏位。融合品与原件存在佩戴冲突。",
+  "icon": "goetyrelics:fault",
+  "parent": "goety:goetyrelics",
+  "sortnum": 0
+}

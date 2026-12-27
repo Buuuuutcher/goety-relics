@@ -1,0 +1,8 @@
+{
+  "name": "诡厄遗物",
+  "description": "将异典的力量融入遗饰。",
+  "icon": "goetyrelics:requiem",
+  "parent": "goety:goetyrelics",
+  "sortnum": 11,
+  "flag": "mod:goeticlegacy"
+}

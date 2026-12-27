@@ -1,0 +1,20 @@
+{
+  "name": "贪欲魔戒",
+  "icon": "goetyrelics:avarice",
+  "category": "goety:goetyrelics/fusion",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "可附魔渴望以增加法术和仆从战利品，自己与仆从击杀立即收取经验。$(br)过滤可损坏的掉落装备，按稀有度每件转化 10/20/40/80 灵魂能量。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "手持潜行右键切换过滤，关闭后保留装备。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:avarice"
+    }
+  ]
+}

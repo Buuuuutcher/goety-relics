@@ -1,0 +1,33 @@
+{
+  "name": "Underworld Mandate · Lord of Legions",
+  "icon": "goetyrelics:mandate",
+  "category": "goety:goetyrelics/ultimate",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "New zombies, skeletons, their variants and trained illagers receive armor. Each empty slot has a 34% diamond roll, preserving higher native tiers. Eligible zombies still unarmed have a 40% chance of a sword (34% diamond, otherwise iron)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Replaced issued gear is lost. Instantly collect XP from your kills and servant kills.$(br)Inherits the Standard’s equipment and XP effects. Only Triumph heals on kills."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Direct servants within 64 blocks divert hostile attention and share 40% of incoming damage. They gain 20% max health, 15% attack and speed, and 0.30 knockback resistance."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A servant kill heals the killer by 3 and the owner by 1, each on a 1 second cooldown. Hits mark targets for 10 seconds. Following servants focus on the last target hit. All Goety servants deal 10% extra damage to marked foes."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Goetic Legacy: servant hits reduce the target’s invulnerability by 2 ticks (0.1 seconds).",
+      "flag": "mod:goeticlegacy"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:mandate"
+    }
+  ]
+}

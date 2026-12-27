@@ -1,0 +1,30 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goetyrelics:muster"
+  },
+  "craftType": "necroturgy",
+  "soulCost": 25,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "goety:animation_core"
+    },
+    {
+      "item": "goety:spirit_fabric"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "goety:soul_ruby"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:legion"
+  }
+}

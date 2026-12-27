@@ -1,0 +1,16 @@
+{
+  "name": "Faultline Pendant",
+  "icon": "goetyrelics:fault",
+  "category": "goety:goetyrelics/fusion",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Halves geomancy cast time. Force suffocates and Launch pulls rocks faster."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:fault"
+    }
+  ]
+}

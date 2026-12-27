@@ -1,0 +1,25 @@
+{
+  "name": "极寒永狱",
+  "icon": "goetyrelics:prison",
+  "category": "goety:goetyrelics/goety_revelation",
+  "sortnum": 17,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "霜冻仆从永久存在，霜冻法术的施法时间减半。冰系法术造成冰冻伤害并累积冷冻值。$(br)火系点燃 5 秒。霜冻命中燃烧目标时熄火并引爆蒸汽。$(br)目标与 3 格内敌人额外受到触发伤害的 25%，冷却 2 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "完全冻结后冰封 5 秒，每目标冷却 10 秒。首领仍可移动。$(br)冰封期间霜冻伤害 +25%，首次霜冻命中延长 2 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "近战击碎 +35%。火系融解 +50%，5 格内其他敌人受到 60% 溅射伤害。$(br)融解不会同时触发蒸汽。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:prison"
+    }
+  ],
+  "flag": "mod:goety_revelation"
+}

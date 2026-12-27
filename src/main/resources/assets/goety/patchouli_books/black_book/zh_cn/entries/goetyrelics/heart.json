@@ -1,0 +1,21 @@
+{
+  "name": "饕餮之心",
+  "icon": "goetyrelics:heart",
+  "category": "goety:goetyrelics/goetydelight",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "食用饱食度至少8点的不同料理，每种增加一层丰饶，至多4层。同种料理刷新时间。普通料理持续5分钟，诡厄乐事料理持续10分钟。每层每5秒恢复0.5点生命，灵魂获取提高5%。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "以附魔金苹果为中心，外围放 1 份魔法布料和 3 份农夫乐事盛宴标签内的食物。三份可相同，也可混用。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:heart"
+    }
+  ],
+  "flag": "mod:goetydelight"
+}

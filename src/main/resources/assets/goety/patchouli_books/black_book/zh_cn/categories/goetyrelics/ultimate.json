@@ -1,0 +1,7 @@
+{
+  "name": "终极遗饰",
+  "description": "用军团战鼓铸成统御之印。",
+  "icon": "goetyrelics:mandate",
+  "parent": "goety:goetyrelics",
+  "sortnum": 4
+}

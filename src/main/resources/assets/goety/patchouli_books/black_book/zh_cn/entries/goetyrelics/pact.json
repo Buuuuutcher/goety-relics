@@ -1,0 +1,16 @@
+{
+  "name": "替死图腾",
+  "icon": "goetyrelics:pact",
+  "category": "goety:goetyrelics/undead",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "濒死时献祭 12 格内一名由自己用聚晶召唤的未命名仆从，恢复至最大生命的 30%。不限制种类和寿命。仪式召唤和来源不明的仆从不会被献祭。冷却 120 秒，虚空与强制击杀除外。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:pact"
+    }
+  ]
+}

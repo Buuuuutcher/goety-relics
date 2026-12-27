@@ -1,0 +1,20 @@
+{
+  "name": "Signet of Command",
+  "icon": "goetyrelics:muster",
+  "category": "goety:goetyrelics/fusion",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "New zombies, skeletons, their variants and trained illagers receive armor. Each empty slot has a 16% diamond roll, preserving higher native tiers. Eligible zombies still unarmed have a 40% chance of a sword (16% diamond, otherwise iron)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Replaced issued gear is lost. Instantly collect XP from your kills and servant kills."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:muster"
+    }
+  ]
+}

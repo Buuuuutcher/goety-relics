@@ -1,0 +1,30 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:ring_of_the_forge"
+  },
+  "craftType": "necroturgy",
+  "soulCost": 10,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "goety:ring_of_thirst"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "goety:dark_ingot"
+    },
+    {
+      "item": "minecraft:experience_bottle"
+    },
+    {
+      "item": "goety:spirit_fabric"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:muster"
+  }
+}

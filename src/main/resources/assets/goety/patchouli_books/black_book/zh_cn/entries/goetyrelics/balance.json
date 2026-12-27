@@ -1,0 +1,34 @@
+{
+  "name": "两仪天衡",
+  "icon": "goetyrelics:balance",
+  "category": "goety:goetyrelics/goeticlegacy",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "法术伤害 +15%。饰品提供的攻击与生命上限加成同步赋予仆从。$(br)每点幸运、每个诅咒使仆从伤害各提高 2%。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "8 秒内切换施法学派，每层法术强效 +1、法术伤害 +10%，最多 3 层，持续 8 秒。$(br)无学派法术按不同法术区分。重复同学派只刷新切换窗口。增伤适用于自身的法术、魔法与元素伤害。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "法术命中叠加太阴，每层仆从伤害 +10%。$(br)仆从命中叠加太阳，每层法术伤害 +10%。$(br)太阳在第 1、3、5 层各提高 1 点法术强效。$(br)两侧每秒各叠至多 1 层，上限各 5 层，持续 8 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "太阴在第 1、3、5 层各提高 1 点召唤强效。",
+      "flag": "mod:goetyawaken"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "双满时你与 32 格内的自有仆从恢复 10% 最大生命，冷却 20 秒。回血后保留层数。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:balance"
+    }
+  ],
+  "flag": "mod:goeticlegacy"
+}

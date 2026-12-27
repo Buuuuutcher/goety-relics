@@ -1,0 +1,17 @@
+{
+  "name": "裂谷獠冠",
+  "icon": "goetyrelics:caldera",
+  "category": "goety:goetyrelics/goetyawaken",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "地卜法术施法时间减半，原力使目标窒息，射岩牵引加快。$(br)强化你和仆从的尖牙法术。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:caldera"
+    }
+  ],
+  "flag": "mod:goetyawaken"
+}

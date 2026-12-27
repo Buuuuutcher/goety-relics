@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goetyrelics:veil",
+      "required": false
+    },
+    "goetyrelics:bell",
+    {
+      "id": "goetyrelics:eclipse",
+      "required": false
+    },
+    "goetyrelics:claw",
+    "goetyrelics:grasp"
+  ]
+}

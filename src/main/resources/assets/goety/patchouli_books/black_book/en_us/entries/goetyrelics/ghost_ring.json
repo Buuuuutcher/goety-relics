@@ -1,0 +1,16 @@
+{
+  "name": "Phantom Ring",
+  "icon": "goetyrelics:ghost_ring",
+  "category": "goety:goetyrelics/battle",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Melee reach +0.75 blocks. Block interaction range is unchanged."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:ghost_ring"
+    }
+  ]
+}

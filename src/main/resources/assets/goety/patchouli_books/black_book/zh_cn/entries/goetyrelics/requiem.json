@@ -1,0 +1,21 @@
+{
+  "name": "死亡圣典",
+  "icon": "goetyrelics:requiem",
+  "category": "goety:goetyrelics/goeticlegacy",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "死灵法术伤害 +125%，死灵仆从伤害 +50%、减伤 25%。$(br)你和附近自有仆从的最大生命 +20%，受到的治疗 +50%。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "最大生命不超过你 2.5 倍的普通敌对亡灵不会主动攻击，受击仍会还击。$(br)手持右键切换尸鬼猎杀免疫。$(br)亡灵仆从溢出治疗最多储存 40 点，每秒转给 32 格内其他受伤亡灵仆从。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:requiem"
+    }
+  ],
+  "flag": "mod:goeticlegacy"
+}

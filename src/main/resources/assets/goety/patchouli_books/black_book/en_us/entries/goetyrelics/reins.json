@@ -1,0 +1,16 @@
+{
+  "name": "Reins of the Spirit Rider",
+  "icon": "goetyrelics:reins",
+  "category": "goety:goetyrelics/battle",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "While riding any living mount, grant it Speed I and Resistance I. Every 5 seconds, spend 1 soul energy to heal a wounded mount by 2 health."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:reins"
+    }
+  ]
+}

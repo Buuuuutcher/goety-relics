@@ -1,0 +1,26 @@
+# Relative to the Minecraft libraries directory, Forge 1.20.1-47.4.23
+net/minecraftforge/forge/1.20.1-47.4.23/forge-1.20.1-47.4.23-client.jar
+net/minecraftforge/forge/1.20.1-47.4.23/forge-1.20.1-47.4.23-universal.jar
+net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar
+com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar
+com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+com/google/guava/guava/31.1-jre/guava-31.1-jre.jar
+com/mojang/authlib/4.0.43/authlib-4.0.43.jar
+com/mojang/brigadier/1.1.8/brigadier-1.1.8.jar
+com/mojang/datafixerupper/6.0.8/datafixerupper-6.0.8.jar
+it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar
+net/minecraftforge/eventbus/6.0.5/eventbus-6.0.5.jar
+net/minecraftforge/fmlcore/1.20.1-47.4.23/fmlcore-1.20.1-47.4.23.jar
+net/minecraftforge/fmlearlydisplay/1.20.1-47.4.23/fmlearlydisplay-1.20.1-47.4.23.jar
+net/minecraftforge/fmlloader/1.20.1-47.4.23/fmlloader-1.20.1-47.4.23.jar
+net/minecraftforge/javafmllanguage/1.20.1-47.4.23/javafmllanguage-1.20.1-47.4.23.jar
+net/minecraftforge/lowcodelanguage/1.20.1-47.4.23/lowcodelanguage-1.20.1-47.4.23.jar
+net/minecraftforge/mclanguage/1.20.1-47.4.23/mclanguage-1.20.1-47.4.23.jar
+net/minecraftforge/mergetool/1.1.5/mergetool-1.1.5-api.jar
+org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar
+org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar
+org/joml/joml/1.10.5/joml-1.10.5.jar
+org/slf4j/slf4j-api/2.0.1/slf4j-api-2.0.1.jar
+org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar
+io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar
+io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar

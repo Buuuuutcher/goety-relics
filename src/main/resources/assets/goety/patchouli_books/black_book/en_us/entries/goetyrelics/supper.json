@@ -1,0 +1,20 @@
+{
+  "name": "Carrion Pendant",
+  "icon": "goetyrelics:supper",
+  "category": "goety:goetyrelics/undead",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Stores 1024 rotten flesh. At 16 hunger or less, spends one for 4 food and 2 saturation.$(br)Blocks Hunger from flesh. Liches instead gain 5 soul energy per piece every 5 s."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Every 5 s, spend one rotten flesh per allied necromancy servant below half health within 16 blocks to heal 4 health."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:supper"
+    }
+  ]
+}

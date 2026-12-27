@@ -1,0 +1,30 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:black_crystal"
+  },
+  "craftType": "magic",
+  "soulCost": 20,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "goety:chill_fabric"
+    },
+    {
+      "item": "goety:gale_fabric"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "goety:soul_emerald"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:prism"
+  }
+}

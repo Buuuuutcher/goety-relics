@@ -1,0 +1,25 @@
+{
+  "name": "Standard of No Return",
+  "icon": "goetyrelics:legion",
+  "category": "goety:goetyrelics/undead",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "New zombies, skeletons, their variants and trained illagers receive armor. Each empty slot has a 34% diamond roll, preserving higher native tiers. Eligible zombies still unarmed have a 40% chance of a sword (34% diamond, otherwise iron)."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Replaced issued gear is lost. Instantly collect XP from your kills and servant kills.$(br)Your servant heals 2 health on killing a hostile mob."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Goetic Legacy: servant hits reduce the target’s invulnerability by 2 ticks (0.1 seconds).",
+      "flag": "mod:goeticlegacy"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:legion"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "幻身单片镜",
+  "icon": "goetyrelics:mirror",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "强化幻象法术，清除失明。激活后锁定目标，分身优先攻击目标。$(br)持杖潜行右键瞄准 32 格内自己的分身，换位并隐身 2 秒，冷却 6 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "分身死亡留下半径 3 格的致盲烟幕，持续 3 秒。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:mirror"
+    }
+  ]
+}

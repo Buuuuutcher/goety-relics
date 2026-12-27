@@ -1,0 +1,20 @@
+{
+  "name": "Codex of Myriad Spells",
+  "icon": "goetyrelics:codex",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Use two empty Focus Packs. Right-click or press the bag key for 48 slots.$(br)Click the group in storage. Hover and use hotbar keys 1–8 to assign or clear."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "While equipped, hold the focus wheel key, click a tab, point at a focus and release.$(br)All shows the native list. Each of three groups references eight slots. Foci stay in place."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:codex"
+    }
+  ]
+}

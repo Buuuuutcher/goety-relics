@@ -1,0 +1,7 @@
+{
+  "name": "Fusion",
+  "description": "Combine two relics in a single slot. Remove the component relics before equipping their fusion.",
+  "icon": "goetyrelics:fault",
+  "parent": "goety:goetyrelics",
+  "sortnum": 0
+}

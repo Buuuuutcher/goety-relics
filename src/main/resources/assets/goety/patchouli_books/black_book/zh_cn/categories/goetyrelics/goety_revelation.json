@@ -1,0 +1,8 @@
+{
+  "name": "启示录",
+  "description": "将异典的力量融入遗饰。",
+  "icon": "goetyrelics:prison",
+  "parent": "goety:goetyrelics",
+  "sortnum": 14,
+  "flag": "mod:goety_revelation"
+}

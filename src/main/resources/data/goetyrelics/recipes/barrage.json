@@ -1,0 +1,36 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goetyawaken:gatling_charm"
+  },
+  "craftType": "storm",
+  "soulCost": 10,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "goetyawaken:detonation_ring"
+    },
+    {
+      "item": "goety:wind_core"
+    },
+    {
+      "item": "goety:cursed_ingot"
+    },
+    {
+      "item": "minecraft:fire_charge"
+    },
+    {
+      "item": "minecraft:lightning_rod"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:barrage"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goetyawaken"
+    }
+  ]
+}

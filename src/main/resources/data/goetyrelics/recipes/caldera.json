@@ -1,0 +1,33 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goetyrelics:fault"
+  },
+  "craftType": "geoturgy",
+  "soulCost": 25,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "goetyawaken:fang_art"
+    },
+    {
+      "item": "goety:mystic_core"
+    },
+    {
+      "item": "goety:soul_emerald"
+    },
+    {
+      "item": "goety:dark_ingot"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:caldera"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goetyawaken"
+    }
+  ]
+}

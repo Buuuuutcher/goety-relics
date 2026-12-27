@@ -1,0 +1,21 @@
+{
+  "name": "Heart of Gluttony",
+  "icon": "goetyrelics:heart",
+  "category": "goety:goetyrelics/goetydelight",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Different foods worth at least 8 hunger grant up to 4 stacks. Each lasts 5 minutes, or 10 for Goety Delight. Eating the same food refreshes it. Each stack heals 0.5 health every 5 seconds and adds 5% soul gain."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Use an enchanted golden apple, one magic fabric and three items from the Farmer’s Delight feasts tag. Repeats and mixed feasts both work."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:heart"
+    }
+  ],
+  "flag": "mod:goetydelight"
+}

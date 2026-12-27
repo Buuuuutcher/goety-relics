@@ -1,0 +1,33 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goetyawaken:assassin_glove"
+  },
+  "craftType": "forge",
+  "soulCost": 3,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "goetyawaken:dauntless_gloves"
+    },
+    {
+      "item": "goety:dark_fabric"
+    },
+    {
+      "item": "goety:shade_stone"
+    },
+    {
+      "item": "goety:pale_steel_ingot"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:veil"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goetyawaken"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Windborne Plumes",
+  "icon": "goetyrelics:wings",
+  "category": "goety:goetyrelics/goety_revelation",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Move faster while using items. At half health or less, arrows are blocked and flight and hovering disabled.$(br)Hold altitude while charging or channeling in midair. Instant casts hover for 1 s. Move freely horizontally."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Costs 2 soul energy per second outside Creative. Up to 8 s in total before landing.$(br)Sneak to stop hovering. Leaving a hover in midair grants Slow Falling for 2 s."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:wings"
+    }
+  ],
+  "flag": "mod:goety_revelation"
+}

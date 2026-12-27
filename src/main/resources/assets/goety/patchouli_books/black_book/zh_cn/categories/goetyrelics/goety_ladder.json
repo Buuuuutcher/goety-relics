@@ -1,0 +1,8 @@
+{
+  "name": "诡厄巫法·阶梯",
+  "description": "将异典的力量融入遗饰。",
+  "icon": "goetyrelics:bane",
+  "parent": "goety:goetyrelics",
+  "sortnum": 13,
+  "flag": "mod:goety_ladder"
+}

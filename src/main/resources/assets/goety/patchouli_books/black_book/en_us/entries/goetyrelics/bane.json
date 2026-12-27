@@ -1,0 +1,25 @@
+{
+  "name": "All Banes as One",
+  "icon": "goetyrelics:bane",
+  "category": "goety:goetyrelics/goety_ladder",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Grants a charm slot and the Hook Bell and Ill Deterrence foci.$(br)Immune to Illague, Wounded and Cursed. Servants are immune to Wounded."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Your next Ill cast spends all charges for +10% damage each and +1 potency per 2 charges.$(br)At 4 or more charges, hits inflict Weakness II for 5 s."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "At 4 or more charges it also inflicts Weakness II for 5 s."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:bane"
+    }
+  ],
+  "flag": "mod:goety_ladder"
+}

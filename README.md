@@ -1,0 +1,39 @@
+<p align="center">
+  <img src="src/main/resources/assets/goetyrelics/logo.png" width="128" alt="诡厄遗饰">
+</p>
+
+# 诡厄遗饰 · Goety Relics
+
+在黑暗祭坛融合饰品，强化法术、指挥仆从，或让幽魂之手追击近战目标。基础模组提供 **19 件**饰品，安装全部兼容附属后共 **30 件**。
+
+Goety Relics is a Minecraft Forge add-on for Goety and Curios. Fuse relics at the Dark Altar and explore their rituals in the Black Book. In-game text is available in Simplified Chinese and English.
+
+**Minecraft 1.20.1 · Forge 47.x · Java 17 · Mod ID `goetyrelics`**
+
+[更新日志](CHANGELOG.md) · [构建与测试](CONTRIBUTING.md) · [穿戴预览](artwork/遗饰穿戴.png) · [版权声明](LICENSE)
+
+## 安装与游玩
+
+1. 安装 Goety 2.5.61.1 或更新的兼容版本、Curios API 5.x 和各自的前置。当前开发环境使用 Forge 47.4.23、Goety 2.5.62.2 和 Curios 5.14.1。
+2. 将构建好的诡厄遗饰 JAR 放入实例的 `mods` 目录，同一模组只保留一份。多人游戏请在客户端与服务端安装相同的版本和联动组合。
+3. 在黑暗之书里查阅仪式配方，或在创造模式的「诡厄遗饰」标签页浏览可用饰品。
+
+想组建仆从军团，可以从锻造之戒出发，依次制作**点兵印戒 → 不归军旗 → 冥府敕令**。喜欢近战追击，可以先把幽魂指环升级成摄魂魔爪，再与镰锤疾握融合为冥府之握。
+
+![完整联动下的 30 件饰品图鉴](artwork/遗饰图鉴.png)
+
+## 可选联动
+
+| 模组 ID | 解锁饰品 |
+| --- | --- |
+| `goetyawaken` | 影袭手套、蚀月万象手、裂谷獠冠、爆矢护符、逐浪绸履 |
+| `goetydelight` | 饕餮之心 |
+| `goeticlegacy` | 死亡圣典、两仪天衡 |
+| `goety_ladder` | 万厄归一 |
+| `goety_revelation` | 极寒永狱、御风金翎 |
+
+安装 Goetic Legacy 后，不归军旗和冥府敕令还会缩短仆从攻击目标的受击无敌时间。
+
+## 开发
+
+源码使用 Forge 运行时的 SRG 名称。安装 Python 3.11+ 和 JDK 17+ 后，可以直接运行 `python build.py --test-only`。完整构建需要本机 Forge 库和模组依赖，具体步骤见[构建与测试](CONTRIBUTING.md)。

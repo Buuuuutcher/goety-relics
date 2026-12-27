@@ -1,0 +1,20 @@
+{
+  "name": "腐食吊坠",
+  "icon": "goetyrelics:supper",
+  "category": "goety:goetyrelics/undead",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "自动收纳最多 1024 份腐肉。饥饿值不高于 16 时消耗 1 份，恢复 4 饥饿和 2 饱和。$(br)食用腐肉免疫饥饿效果。巫妖改为每 5 秒消耗 1 份补充 5 灵魂能量。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每 5 秒为 16 格内低于半血的己方死灵系仆从各消耗 1 份腐肉，恢复 4 点生命。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:supper"
+    }
+  ]
+}

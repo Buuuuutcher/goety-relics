@@ -1,0 +1,16 @@
+{
+  "name": "猫瞳更铃",
+  "icon": "goetyrelics:watch",
+  "category": "goety:goetyrelics/fusion",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "灾厄猎杀来临时发出警报，威慑苦力怕和幻翼。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:watch"
+    }
+  ]
+}

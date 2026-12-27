@@ -1,0 +1,17 @@
+{
+  "name": "Burst Arrow Charm",
+  "icon": "goetyrelics:barrage",
+  "category": "goety:goetyrelics/goetyawaken",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Sneak to fire arrow rain and blizzards from in front of you. Arrows have a 25% chance to explode."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:barrage"
+    }
+  ],
+  "flag": "mod:goetyawaken"
+}

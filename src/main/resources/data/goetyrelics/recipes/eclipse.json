@@ -1,0 +1,39 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goetyrelics:veil"
+  },
+  "craftType": "forge",
+  "soulCost": 6,
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goetyrelics:grasp"
+    },
+    {
+      "item": "goety:monstrous_core"
+    },
+    {
+      "item": "goety:mystic_core"
+    },
+    {
+      "item": "goety:dark_ingot"
+    },
+    {
+      "item": "goety:dark_ingot"
+    },
+    {
+      "item": "goety:soul_emerald"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:eclipse"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goetyawaken"
+    }
+  ]
+}

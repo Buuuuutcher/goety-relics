@@ -1,0 +1,8 @@
+{
+  "name": "Goetic Legacy",
+  "description": "Bind the arts of other grimoires into relics.",
+  "icon": "goetyrelics:requiem",
+  "parent": "goety:goetyrelics",
+  "sortnum": 11,
+  "flag": "mod:goeticlegacy"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:pendant_of_hunger"
+  },
+  "craftType": "magic",
+  "soulCost": 25,
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goety:totem_of_souls"
+    },
+    {
+      "item": "goety:unholy_blood"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:supper"
+  }
+}

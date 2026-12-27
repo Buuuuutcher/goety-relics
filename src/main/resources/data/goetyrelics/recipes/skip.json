@@ -1,0 +1,36 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goetyawaken:ripplewalk"
+  },
+  "craftType": "sky",
+  "soulCost": 10,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "goetyawaken:jelly_ribbon"
+    },
+    {
+      "item": "goety:gale_fabric"
+    },
+    {
+      "item": "minecraft:slime_block"
+    },
+    {
+      "item": "minecraft:prismarine_crystals"
+    },
+    {
+      "item": "minecraft:phantom_membrane"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:skip"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goetyawaken"
+    }
+  ]
+}

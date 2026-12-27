@@ -1,0 +1,20 @@
+{
+  "name": "Illusionist's Monocle",
+  "icon": "goetyrelics:mirror",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Enhances illusions and clears blindness. Activate to lock on and direct doubles.$(br)Sneak-use a wand at your double within 32 blocks to swap places. Invisibility for 2 s, cooldown 6 s."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Fallen doubles leave blinding smoke within 3 blocks for 3 s."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:mirror"
+    }
+  ]
+}

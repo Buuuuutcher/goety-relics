@@ -1,0 +1,8 @@
+{
+  "name": "Goety Ladder",
+  "description": "Bind the arts of other grimoires into relics.",
+  "icon": "goetyrelics:bane",
+  "parent": "goety:goetyrelics",
+  "sortnum": 13,
+  "flag": "mod:goety_ladder"
+}

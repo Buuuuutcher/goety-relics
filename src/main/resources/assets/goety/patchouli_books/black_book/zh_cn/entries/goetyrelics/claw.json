@@ -1,0 +1,16 @@
+{
+  "name": "摄魂魔爪",
+  "icon": "goetyrelics:claw",
+  "category": "goety:goetyrelics/battle",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "近战攻击距离 +1.5 格。$(br)每 4 次近战命中，召唤幽魂之手追击目标，造成该次伤害的 50%。$(br)追击可穿墙，最快 0.4 秒命中，无视受击无敌帧。$(br)暴击也计数。触发时若一击致死，追击保留至下次非致命命中。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:claw"
+    }
+  ]
+}

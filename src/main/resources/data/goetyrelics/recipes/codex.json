@@ -1,0 +1,33 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:focus_pack"
+  },
+  "craftType": "magic",
+  "soulCost": 25,
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goety:focus_pack"
+    },
+    {
+      "item": "goety:mystic_core"
+    },
+    {
+      "item": "goety:soul_ruby"
+    },
+    {
+      "item": "goety:magic_fabric"
+    },
+    {
+      "item": "goety:magic_fabric"
+    },
+    {
+      "item": "minecraft:enchanted_book"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:codex"
+  }
+}

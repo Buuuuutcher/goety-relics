@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "goetyrelics:barrage",
+      "required": false
+    },
+    "goetyrelics:watch",
+    "goetyrelics:flute",
+    "goetyrelics:prism",
+    "goetyrelics:ember",
+    {
+      "id": "goetyrelics:heart",
+      "required": false
+    },
+    "goetyrelics:mandate",
+    {
+      "id": "goetyrelics:balance",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:prison",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety_revelation:gold_feather"
+  },
+  "craftType": "magic",
+  "soulCost": 25,
+  "duration": 30,
+  "ingredients": [
+    {
+      "item": "goety:star_amulet"
+    },
+    {
+      "item": "goety:gale_fabric"
+    },
+    {
+      "item": "goety:wind_core"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:wings"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goety_revelation"
+    }
+  ]
+}

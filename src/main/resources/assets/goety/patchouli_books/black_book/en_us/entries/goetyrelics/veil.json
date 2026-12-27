@@ -1,0 +1,17 @@
+{
+  "name": "Shadowstrike Gloves",
+  "icon": "goetyrelics:veil",
+  "category": "goety:goetyrelics/goetyawaken",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Improves dagger and rapier backstabs. Broadsword attack speed +25%."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:veil"
+    }
+  ],
+  "flag": "mod:goetyawaken"
+}

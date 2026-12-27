@@ -1,0 +1,16 @@
+{
+  "name": "镰锤疾握",
+  "icon": "goetyrelics:bell",
+  "category": "goety:goetyrelics/battle",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "镰刀和战锤的攻击速度提高 50%。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:bell"
+    }
+  ]
+}

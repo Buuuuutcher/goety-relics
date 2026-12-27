@@ -1,0 +1,17 @@
+{
+  "name": "爆矢护符",
+  "icon": "goetyrelics:barrage",
+  "category": "goety:goetyrelics/goetyawaken",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "潜行时箭雨和暴雪从身前发射。发射箭矢时有25%概率发射爆裂箭。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:barrage"
+    }
+  ],
+  "flag": "mod:goetyawaken"
+}

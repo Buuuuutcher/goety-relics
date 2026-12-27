@@ -1,0 +1,16 @@
+{
+  "name": "Sacrificial Totem",
+  "icon": "goetyrelics:pact",
+  "category": "goety:goetyrelics/undead",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Survive lethal damage at 30% health by sacrificing an unnamed servant you summoned with a focus within 12 blocks. Any species or lifespan. Ritual and unverified summons are excluded. Cooldown: 120 s. Excludes void and forced kills."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:pact"
+    }
+  ]
+}

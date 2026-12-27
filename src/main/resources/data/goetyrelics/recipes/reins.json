@@ -1,0 +1,30 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "minecraft:saddle"
+  },
+  "craftType": "necroturgy",
+  "soulCost": 5,
+  "duration": 20,
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:rotten_flesh"
+    },
+    {
+      "item": "minecraft:lead"
+    },
+    {
+      "item": "goety:ectoplasm"
+    },
+    {
+      "item": "goety:spirit_fabric"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:reins"
+  }
+}

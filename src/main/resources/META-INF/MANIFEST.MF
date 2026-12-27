@@ -1,0 +1,5 @@
+Manifest-Version: 1.0
+Implementation-Title: goetyrelics
+Implementation-Version: 2.7.0
+MixinConfigs: goetyrelics.mixins.json
+

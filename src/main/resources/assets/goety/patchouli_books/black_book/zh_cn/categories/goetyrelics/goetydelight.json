@@ -1,0 +1,8 @@
+{
+  "name": "异典联动·诡厄乐事",
+  "description": "以宴席滋养灵魂。",
+  "icon": "goetyrelics:heart",
+  "parent": "goety:goetyrelics",
+  "sortnum": 6,
+  "flag": "mod:goetydelight"
+}

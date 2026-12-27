@@ -1,0 +1,16 @@
+{
+  "name": "军团战鼓",
+  "icon": "goetyrelics:drum",
+  "category": "goety:goetyrelics/undead",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "24格内的随行仆从持续集火最后命中的非友方目标5秒。你的直属仆从对最近标记的目标增伤15%，持续5秒。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:drum"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Scythe and Hammer Gauntlet",
+  "icon": "goetyrelics:bell",
+  "category": "goety:goetyrelics/battle",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Scythe and hammer attack speed +50%."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:bell"
+    }
+  ]
+}

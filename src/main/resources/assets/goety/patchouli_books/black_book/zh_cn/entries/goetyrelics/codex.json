@@ -1,0 +1,20 @@
+{
+  "name": "万象法典",
+  "icon": "goetyrelics:codex",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "仪式需要两个空的多晶大袋。右键或用开袋键管理 48 格聚晶。$(br)开袋后点击组号切组，悬停聚晶按快捷栏键 1–8 分配或清除。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "佩戴时按住聚晶圆环键，点击上方组别，指向聚晶后松键。$(br)全部显示原圆环可选聚晶。三组各有 8 个位置，聚晶留在原位。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:codex"
+    }
+  ]
+}

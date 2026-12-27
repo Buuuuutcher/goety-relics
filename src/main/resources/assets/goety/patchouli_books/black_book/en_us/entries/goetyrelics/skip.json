@@ -1,0 +1,17 @@
+{
+  "name": "Wave-Walking Silk Slippers",
+  "icon": "goetyrelics:skip",
+  "category": "goety:goetyrelics/goetyawaken",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Run on fluids, jump higher and bounce on impact with reduced damage. Gain 3 spell bounces. Slime servants jump higher and ignore fall damage."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:skip"
+    }
+  ],
+  "flag": "mod:goetyawaken"
+}

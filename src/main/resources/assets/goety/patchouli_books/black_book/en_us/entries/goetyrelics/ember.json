@@ -1,0 +1,16 @@
+{
+  "name": "Frostfire Ember",
+  "icon": "goetyrelics:ember",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Fire attacks ignite for 5 seconds. Frost quenches a burning target, dealing 25% of the triggering hit as extra damage to it and enemies within 3 blocks. Cooldown 2 seconds."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:ember"
+    }
+  ]
+}

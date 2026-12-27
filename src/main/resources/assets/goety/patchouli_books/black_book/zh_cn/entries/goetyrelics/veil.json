@@ -1,0 +1,17 @@
+{
+  "name": "影袭手套",
+  "icon": "goetyrelics:veil",
+  "category": "goety:goetyrelics/goetyawaken",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "匕首与刺剑背刺增强，阔剑攻击速度提高 25%。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:veil"
+    }
+  ],
+  "flag": "mod:goetyawaken"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Fanged Crown of the Rift",
+  "icon": "goetyrelics:caldera",
+  "category": "goety:goetyrelics/goetyawaken",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Halves geomancy cast time. Force suffocates and Launch pulls rocks faster.$(br)Enhances fang spells for you and your servants."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:caldera"
+    }
+  ],
+  "flag": "mod:goetyawaken"
+}

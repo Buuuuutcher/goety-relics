@@ -1,0 +1,16 @@
+{
+  "name": "War Drum of the Legion",
+  "icon": "goetyrelics:drum",
+  "category": "goety:goetyrelics/undead",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Followers within 24 blocks focus on the last non-allied target you hit for 5 seconds. Your servants deal 15% more damage to the last marked foe for 5 seconds."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:drum"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Prism of All Magic",
+  "icon": "goetyrelics:prism",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Switch schools within 8 s for +1 spell potency and +10% spell damage per stack. Up to 3 stacks for 8 s.$(br)Untyped spells count individually. Repeating a school only refreshes the switch window. Damage applies to your spells, magic and elemental hits."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Applies to your spell, magic and elemental damage."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:prism"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Soulstealer's Claw",
+  "icon": "goetyrelics:claw",
+  "category": "goety:goetyrelics/battle",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Melee reach +1.5 blocks.$(br)Every 4th melee hit summons a pursuing hand for 50% of that hit.$(br)The hand passes through walls and ignores invulnerability frames. Earliest impact: 0.4s.$(br)Critical hits count. A lethal hit saves a ready hand for the next nonlethal hit."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:claw"
+    }
+  ]
+}

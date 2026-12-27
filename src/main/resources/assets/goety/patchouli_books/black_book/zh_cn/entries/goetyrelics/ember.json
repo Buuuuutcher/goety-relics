@@ -1,0 +1,16 @@
+{
+  "name": "霜焰余烬",
+  "icon": "goetyrelics:ember",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "火系攻击点燃目标5秒。霜冻攻击命中燃烧中的目标会熄灭火焰，对目标和3格内的敌人额外造成触发伤害的25%。冷却2秒。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:ember"
+    }
+  ]
+}

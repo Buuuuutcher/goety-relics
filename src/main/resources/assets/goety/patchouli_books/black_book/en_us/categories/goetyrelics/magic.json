@@ -1,0 +1,7 @@
+{
+  "name": "Spellcraft",
+  "description": "Weave different schools into a single attack.",
+  "icon": "goetyrelics:prism",
+  "parent": "goety:goetyrelics",
+  "sortnum": 2
+}

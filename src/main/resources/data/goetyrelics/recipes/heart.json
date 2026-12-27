@@ -1,0 +1,33 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "minecraft:enchanted_golden_apple"
+  },
+  "craftType": "magic",
+  "soulCost": 10,
+  "duration": 20,
+  "ingredients": [
+    {
+      "tag": "farmersdelight:feasts"
+    },
+    {
+      "tag": "farmersdelight:feasts"
+    },
+    {
+      "tag": "farmersdelight:feasts"
+    },
+    {
+      "item": "goety:magic_fabric"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:heart"
+  },
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "goetydelight"
+    }
+  ]
+}

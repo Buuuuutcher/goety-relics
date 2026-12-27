@@ -1,0 +1,8 @@
+{
+  "name": "异典联动·觉醒",
+  "description": "将觉醒的遗物与黑暗祭坛的力量结合。",
+  "icon": "goetyrelics:eclipse",
+  "parent": "goety:goetyrelics",
+  "sortnum": 5,
+  "flag": "mod:goetyawaken"
+}

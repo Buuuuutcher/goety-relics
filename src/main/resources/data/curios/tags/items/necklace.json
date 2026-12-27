@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "goetyrelics:fault",
+    {
+      "id": "goetyrelics:caldera",
+      "required": false
+    },
+    "goetyrelics:pact",
+    "goetyrelics:reins",
+    "goetyrelics:supper",
+    {
+      "id": "goetyrelics:bane",
+      "required": false
+    }
+  ]
+}

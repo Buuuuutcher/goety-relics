@@ -1,0 +1,30 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:amethyst_necklace"
+  },
+  "craftType": "geoturgy",
+  "soulCost": 5,
+  "duration": 12,
+  "ingredients": [
+    {
+      "item": "goety:ring_of_force"
+    },
+    {
+      "item": "goety:resonance_crystal"
+    },
+    {
+      "item": "minecraft:amethyst_cluster"
+    },
+    {
+      "item": "goety:magic_fabric"
+    },
+    {
+      "item": "goety:dark_ingot"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:fault"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Grasp of the Netherworld",
+  "icon": "goetyrelics:grasp",
+  "category": "goety:goetyrelics/battle",
+  "sortnum": 12,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Melee reach +2 blocks.$(br)Every 3rd melee hit summons a pursuing hand for 75% of that hit.$(br)The hand passes through walls and ignores invulnerability frames. Earliest impact: 0.4s.$(br)Melee and ghost kills against hostiles yield ×1.5 souls.$(br)Scythe and hammer attack speed +50%.$(br)Critical hits count. A lethal hit saves a ready hand for the next nonlethal hit."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:grasp"
+    }
+  ]
+}

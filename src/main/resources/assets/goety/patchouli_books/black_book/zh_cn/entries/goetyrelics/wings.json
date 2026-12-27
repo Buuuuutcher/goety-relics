@@ -1,0 +1,21 @@
+{
+  "name": "御风金翎",
+  "icon": "goetyrelics:wings",
+  "category": "goety:goetyrelics/goety_revelation",
+  "sortnum": 18,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "使用物品时移动更快。生命不高于一半时免疫箭矢，无法飞行或悬停。$(br)空中持杖蓄力或持续施法时保持高度，可水平移动。瞬发法术悬停 1 秒。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "每秒消耗 2 灵魂能量，创造模式免费。落地前累计最多 8 秒。$(br)潜行可提前结束悬停。悬停结束后在空中获得 2 秒缓降。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:wings"
+    }
+  ],
+  "flag": "mod:goety_revelation"
+}

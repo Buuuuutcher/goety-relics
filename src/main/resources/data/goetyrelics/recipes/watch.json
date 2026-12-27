@@ -1,0 +1,30 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "item": "goety:alarming_charm"
+  },
+  "craftType": "magic",
+  "soulCost": 5,
+  "duration": 12,
+  "ingredients": [
+    {
+      "item": "goety:feline_amulet"
+    },
+    {
+      "item": "goety:magic_fabric"
+    },
+    {
+      "item": "minecraft:bell"
+    },
+    {
+      "item": "minecraft:rabbit_foot"
+    },
+    {
+      "item": "goety:cursed_ingot"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:watch"
+  }
+}

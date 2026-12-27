@@ -1,0 +1,17 @@
+{
+  "name": "逐浪绸履",
+  "icon": "goetyrelics:skip",
+  "category": "goety:goetyrelics/goetyawaken",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "在流体表面奔跑，提升跳跃能力，撞击时反弹并减伤。法术弹射增加3次，史莱姆仆从跳得更高并免疫摔落伤害。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:skip"
+    }
+  ],
+  "flag": "mod:goetyawaken"
+}

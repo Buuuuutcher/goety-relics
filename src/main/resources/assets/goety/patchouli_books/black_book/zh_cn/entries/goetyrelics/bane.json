@@ -1,0 +1,21 @@
+{
+  "name": "万厄归一",
+  "icon": "goetyrelics:bane",
+  "category": "goety:goetyrelics/goety_ladder",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "护符栏 +1，提供召集之钟与灾厄威慑聚晶。$(br)免疫灾厄瘟疫、神陨和诅咒，仆从免疫神陨。$(br)消耗灵魂能量清除可净化的负面效果，每秒最多蓄势 1 层，最多 8 层。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "下次施放灾厄法术消耗全部蓄势，每层伤害 +10%，每 2 层强效 +1。$(br)至少 4 层时，命中附加虚弱 II，持续 5 秒。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:bane"
+    }
+  ],
+  "flag": "mod:goety_ladder"
+}

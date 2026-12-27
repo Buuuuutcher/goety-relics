@@ -1,0 +1,16 @@
+{
+  "name": "招魂骨笛",
+  "icon": "goetyrelics:flute",
+  "category": "goety:goetyrelics/undead",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "主手空置，潜行仰望1秒，召回32格内的随行仆从并清除目标。冷却20秒。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:flute"
+    }
+  ]
+}
