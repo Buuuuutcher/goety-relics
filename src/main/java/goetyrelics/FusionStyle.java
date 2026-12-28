@@ -26,9 +26,6 @@ final class FusionStyle {
   }
   return cached.ordinal()>own.ordinal()?cached:own;
  }
- static Component accent(String text){
-  return Component.m_237113_("§5"+text.replaceAll("([+−-]?[0-9]+(?:[.][0-9]+)?%?)","§6$1§5"));
- }
  static void source(String id,ItemStack fusion,Level world,List<Component> lines,TooltipFlag flag){
   var item=Fusion.lookup(id);
   if(item==null||item==fusion.m_41720_())return;
@@ -69,10 +66,10 @@ final class FusionStyle {
   int start=lines.size();
   parts(k,s,l,lines,f);
   if(start==lines.size()){
-   for(String line:fallback)lines.add(accent(line));
+   for(String line:fallback)lines.add(Component.m_237115_(line));
    return;
   }
-  if(k.equals("watch"))lines.add(accent("威慑苦力怕和幻翼。"));
+  if(k.equals("watch"))lines.add(Component.m_237115_("tip.goetyrelics.watch.repel"));
   if(k.equals("fault")&&net.minecraftforge.fml.ModList.get().isLoaded("goetyawaken"))
    lines.add(Component.m_237115_("info.goetyawaken.ring_of_force").m_130940_(net.minecraft.ChatFormatting.BLUE));
  }

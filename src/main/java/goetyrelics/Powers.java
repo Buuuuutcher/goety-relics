@@ -141,7 +141,7 @@ public final class Powers {
  }
  static void cleanse(ServerPlayer p){
   var s=of(p);if(now(p)<s.cleanse||s.charges>=8)return;
-  s.cleanse=now(p)+20;s.charges++;say(p,"§5万厄归一 · "+s.charges+" / 8");
+  s.cleanse=now(p)+20;s.charges++;say(p,"message.goetyrelics.bane",s.charges);
  }
  static void beginUse(LivingEntityUseItemEvent.Start e){
   if(e.getEntity() instanceof ServerPlayer p){
@@ -401,7 +401,7 @@ public final class Powers {
   if(best==null)return;
   e.setCancellationResult(InteractionResult.SUCCESS);e.setCanceled(true);
   if(!(player instanceof ServerPlayer p))return;
-  var s=of(p);if(now(p)<s.swap){say(p,"移形冷却中");return;}
+  var s=of(p);if(now(p)<s.swap){say(p,"message.goetyrelics.swap_cooldown");return;}
   var a=p.m_20182_();var b=best.m_20182_();
   if(!p.m_9236_().m_45756_(p,p.m_20191_().m_82383_(b.m_82546_(a)))||!p.m_9236_().m_45756_(best,best.m_20191_().m_82383_(a.m_82546_(b))))return;
   best.m_6021_(a.f_82479_,a.f_82480_,a.f_82481_);p.m_6021_(b.f_82479_,b.f_82480_,b.f_82481_);

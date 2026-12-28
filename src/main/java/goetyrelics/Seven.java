@@ -26,7 +26,7 @@ class Seven extends GoetyRelics.Relic {
  Seven(String key,String... lines){super(lines);k=key;}
  @Override public void m_7373_(ItemStack stack,net.minecraft.world.level.Level level,List<Component> text,TooltipFlag flag){
   if(k.equals("mandate"))FusionStyle.armyTooltip(k,text);
-  for(String line:lines)text.add(line.startsWith("§")?Component.m_237113_(line):FusionStyle.accent(line));
+  for(String line:lines)text.add(Component.m_237115_(line));
  }
  static boolean has(LivingEntity p,String key){
   if(key.equals("prism")&&Fusion.active(p,"balance"))return true;
@@ -58,7 +58,7 @@ class Seven extends GoetyRelics.Relic {
  static void flash(LivingEntity t){
   if(t.m_9236_() instanceof ServerLevel l)l.m_8767_(ParticleTypes.f_123796_,t.m_20185_(),t.m_20186_()+1,t.m_20189_(),12,.45,.35,.45,.045);
  }
- static void say(ServerPlayer p,String s){p.m_5661_(Component.m_237113_(s),true);}
+ static void say(ServerPlayer p,String key,Object... args){p.m_5661_(Component.m_237110_(key,args),true);}
  static List<Summoned> pets(ServerPlayer p,int rad){
   return p.m_9236_().m_6443_(Summoned.class,p.m_20191_().m_82400_(rad),q->q.m_6084_()&&q.getTrueOwner()==p&&q.m_20270_(p)<=rad);
  }
@@ -93,9 +93,9 @@ class Seven extends GoetyRelics.Relic {
   if(t>=s.primed||switchSchool){
    if(switchSchool){
     s.steps=Math.min(3,s.steps+1);s.chain=t+160;
-    say(p,"§b万法共鸣 · 强效 +"+s.steps+"，法伤 +"+s.steps*10+"%");
+    say(p,"message.goetyrelics.resonance",s.steps,s.steps*10+"%");
    }else{
-    say(p,"§b万法棱镜 · "+(general?"通用法术":type.getName().getString())+" · 8 秒内切换学派");
+    say(p,"message.goetyrelics.prism",general?Component.m_237115_("message.goetyrelics.general"):type.getName());
    }
   }
   // Same-school casts renew the opportunity to switch, not the damage stacks.
@@ -107,7 +107,7 @@ class Seven extends GoetyRelics.Relic {
   if(food==null||food.m_38744_()<8)return;
   State s=state(p);long t=now(p);s.food(t);String id=ForgeRegistries.ITEMS.getKey(stack.m_41720_()).toString();
   s.meals.remove(id);s.meals.put(id,t+(id.startsWith("goetydelight:")?12000:6000));if(s.meals.size()>4)s.meals.remove(s.meals.keySet().iterator().next());
-  say(p,"§6丰饶 · "+s.meals.size()+" / 4");
+  say(p,"message.goetyrelics.abundance",s.meals.size());
  }
  static void gain(ChangeSoulEnergyEvent.Gain e){
   if(e.getEntity() instanceof ServerPlayer p&&has(p,"heart")&&e.getSoulChange()>0){
@@ -138,7 +138,7 @@ class Seven extends GoetyRelics.Relic {
   State s=state(p);
   if(!p.m_6144_()||!p.m_21205_().m_41619_()||p.m_146909_()>-45){s.hold=0;s.held=false;return;}
   if(s.held||++s.hold<20)return;s.held=true;
-  if(time<s.recall){say(p,"骨笛冷却 · "+((s.recall-time+19)/20)+" 秒");return;}
+  if(time<s.recall){say(p,"message.goetyrelics.flute_cooldown",(s.recall-time+19)/20);return;}
   int count=0;
   for(var q:pets(p,32)){
    if(q.m_20159_()||q.m_20160_()||q.isStaying())continue;
@@ -156,7 +156,7 @@ class Seven extends GoetyRelics.Relic {
   if(count>0){s.recall=time+400;flash(p);
    var note=ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("minecraft","block.note_block.flute"));
    if(note!=null)p.m_9236_().m_5594_(null,p.m_20183_(),note,net.minecraft.sounds.SoundSource.PLAYERS,1f,.8f);}
-  say(p,"§b招魂骨笛 · 召回 "+count+" 名仆从");
+  say(p,"message.goetyrelics.recall",count);
  }
 }
 

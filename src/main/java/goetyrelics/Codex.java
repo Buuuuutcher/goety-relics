@@ -46,7 +46,7 @@ public final class Codex extends FocusPack {
  static String ref(CompoundTag tag,int key){return "Shortcut"+(8*tag.m_128451_("Group")+key);}
  static void group(Player p,ItemStack book){
   var tag=book.m_41784_();int g=(tag.m_128451_("Group")+1)%3;
-  tag.m_128379_("WheelAll",false);tag.m_128405_("Group",g);p.m_5661_(Component.m_237113_("§b万象法典 · "+(g+1)+" / 3"),true);
+  tag.m_128379_("WheelAll",false);tag.m_128405_("Group",g);p.m_5661_(Component.m_237110_("message.goetyrelics.codex",g+1),true);
  }
  @Override public ICapabilityProvider initCapabilities(ItemStack s,CompoundTag n){return new FocusBagItemCapability(s,48);}
  @Override public void m_7373_(ItemStack s,Level l,List<Component> t,TooltipFlag f){Fusion.tip("codex",s,t);}
