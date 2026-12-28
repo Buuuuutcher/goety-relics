@@ -16,7 +16,7 @@ abstract class Remember {
  // Goety skips bag slot zero. The codex storage menu exposes all 48 slots.
  @Unique private static ItemStack goetyrelics$first(Player p){
   var book=TotemFinder.findBag(p);
-  return book.m_41720_() instanceof Codex?FocusBagItemHandler.get(book).getStackInSlot(0):ItemStack.f_41583_;
+  return goetyrelics.Rules.enabled("codex")&&book.m_41720_() instanceof Codex?FocusBagItemHandler.get(book).getStackInSlot(0):ItemStack.f_41583_;
  }
  @Inject(method="collectFocuses",at=@At("RETURN"),require=1)
  private static void goetyrelics$collect(Player p,CallbackInfoReturnable<List<FocusSlot>> ci){

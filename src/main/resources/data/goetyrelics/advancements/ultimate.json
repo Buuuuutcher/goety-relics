@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "goetyrelics:mandate"
+    },
+    "title": {
+      "translate": "advancement.goetyrelics.ultimate.title"
+    },
+    "description": {
+      "translate": "advancement.goetyrelics.ultimate.description"
+    },
+    "frame": "goal",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "goetyrelics:advancement_ultimate"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "goetyrelics:root"
+}

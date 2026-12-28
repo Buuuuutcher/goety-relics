@@ -4,11 +4,31 @@
 
 ## [Unreleased]
 
-### 黑暗祭坛仪式
+### Goety Relics 2.8.0
 
-- 按材料和升级阶段调整 28 件饰品的基础灵魂消耗与仪式时间。贪欲魔戒和万象法典保持原值。材料、附属要求和产物不变。
-- 幽魂指环、摄魂魔爪、冥府之握、蚀月万象手每次仪式分别消耗 100、300、3000、4050 点。点兵印戒、不归军旗、冥府敕令分别消耗 400、1050、5000 点。
-- 单次仪式基础消耗最高 5000 点，最长 50 秒。实际消耗与时间仍受附属模组的仪式属性影响。
+Changes since CurseForge 2.7.0
+
+- Rebalanced the base Soul Energy cost and ritual time of 28 relics. Each ritual now costs at most 5,000 Soul Energy and takes at most 50 seconds before modifiers. Ingredients and outputs are unchanged.
+- Added an instance-wide configuration file at `config/goetyrelics-common.toml`. It includes 30 relic switches, multipliers for bonus damage, healing, cooldowns and Legion’s Will, and separate targeting options for players and other players’ servants. All relics are enabled by default and multipliers start at 1.0.
+- Disabling a relic also disables upgrades that depend on it. Existing items and recipes remain available. Restart after editing. Server settings apply while connected and do not overwrite your local file.
+- Added five advancements and optional sound and particle cues for spectral hand hits, death prevention, full Bane charges, full Prismatic Resonance and Royal Decree marks.
+- Updated English and Chinese tooltips to reflect configured values. Frost Seal lasts 5 seconds by default with a 10-second cooldown per target. Bosses remain mobile.
+- Aligned the JAR filename and metadata. Requires Goety 2.5.61.1 or later within the 2.x series. Update both the server and client.
+
+---
+
+### 诡厄遗饰 2.8.0
+
+相对 CurseForge 2.7.0 的改动
+
+- 调整 28 件遗饰的基础灵魂消耗与仪式时长。单次仪式基础消耗最高 5000 点，最长 50 秒。材料和产物不变，附属模组的仪式加成仍然生效。
+- 新增全局配置 `config/goetyrelics-common.toml`，附中文注释。可分别开关 30 件遗饰，调整额外伤害、治疗、技能冷却和军团意志属性倍率，分别限制对玩家和其他玩家仆从的额外攻击效果。默认全部启用，倍率均为 1.0。
+- 关闭前置遗饰会同时停用依赖它的上位遗饰，保留物品与配方。修改后重启生效。联机时以服务器设置为准，不覆盖本地配置。
+- 新增 5 项原生进度。幽魂之手命中、替死触发、万厄蓄势满层、万法共鸣满层和王命标记有了音效与粒子提示，两者可分别关闭。
+- 中英文物品提示随配置显示对应数值。极寒永狱默认冰封 5 秒，每个目标独立冷却 10 秒，首领仍可移动。
+- 统一 JAR 文件名与内部版本。需要诡厄巫法 2.5.61.1 或更高的 2.x 版本。联机请同时更新服务端和客户端。
+
+## [2.7.0] - 2026-12-27
 
 ### 语言修复
 
@@ -33,8 +53,6 @@
 
 - 构建脚本支持本地依赖配置、独立测试和自定义输出路径。
 - 开发分支推送后自动创建或更新合并请求。GitHub Actions 运行独立测试和资源检查，完整 Forge 构建留在本机。合并时核对审查提交号和当前测试结果。
-
-## [2.7.0] - 2026-12-27
 
 ### 仆从与饰品
 

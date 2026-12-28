@@ -69,7 +69,7 @@ public final class Powers {
  }
  static void drops(LivingDropsEvent e){
   var p=owner(e.getSource().m_7639_());
-  if(p==null||!(e.getEntity() instanceof Mob m)||m.m_6095_().m_204039_(com.Polarice3.Goety.init.ModTags.EntityTypes.UNWRECKABLE)||owner(m)==p)return;
+  if(p==null||!Rules.allows(p,e.getEntity())||!(e.getEntity() instanceof Mob m)||m.m_6095_().m_204039_(com.Polarice3.Goety.init.ModTags.EntityTypes.UNWRECKABLE)||owner(m)==p)return;
   var ring=worn(p,"avarice");
   if(ring.m_41619_() || (ring.m_41783_()!=null && ring.m_41783_().m_128471_("KeepGear")))return;
   int sum=0;
@@ -109,7 +109,7 @@ public final class Powers {
    }
    if(n>0&&now(p)%100==0)for(var q:pets(p,16)){
     if((ServantUtil.isNecroHeal(q)||isLegacyNecro(q))&&q.m_21223_()<q.m_21233_()*.5f){
-     q.m_5634_(4);if(--n==0)break;
+     q.m_5634_(Rules.heal(4));if(--n==0)break;
     }
    }
   }
@@ -133,7 +133,7 @@ public final class Powers {
    for(var q:pets(p,32)){
     if(!q.m_21222_()||q.m_20148_().equals(st.donor))continue;
     float hp=q.m_21223_(),use=Math.min(pool,q.m_21233_()-hp);
-    if(use>0){q.m_5634_(use);if(q.m_21223_()>hp)pool-=use;}
+    if(use>0){q.m_5634_(Rules.heal(use));if(q.m_21223_()>hp)pool-=use;}
     if(pool<=0)break;
    }
    s.m_41784_().m_128350_("Reserve",pool);
@@ -141,7 +141,7 @@ public final class Powers {
  }
  static void cleanse(ServerPlayer p){
   var s=of(p);if(now(p)<s.cleanse||s.charges>=8)return;
-  s.cleanse=now(p)+20;s.charges++;say(p,"message.goetyrelics.bane",s.charges);
+  s.cleanse=now(p)+20;s.charges++;if(s.charges==8)Feedback.BANE.trigger(p,p);say(p,"message.goetyrelics.bane",s.charges);
  }
  static void beginUse(LivingEntityUseItemEvent.Start e){
   if(e.getEntity() instanceof ServerPlayer p){
@@ -299,7 +299,7 @@ public final class Powers {
   if(p==null&&spell&&src.m_7640_() instanceof Projectile projectile){
    var shooter=projectile.m_19749_();p=owner(shooter);servant=shooter instanceof Summoned;
   }
-  if(p==null||p==t||p.m_7307_(t)||owner(t)==p||(!servant&&!spell))return;
+  if(p==null||!Rules.allows(p,t)||p==t||p.m_7307_(t)||owner(t)==p||(!servant&&!spell))return;
   long time=now(p);
   var s=players.get(p);
   if(curse==null&&s!=null&&s.castTick==time&&!(src.m_7640_() instanceof Projectile)
@@ -324,9 +324,9 @@ public final class Powers {
    if(time>=s.petNext){s.pets=Math.min(5,s.pets+1);s.petUntil=time+160;s.petNext=time+20;}
   }
   if(s.pets==5&&s.spells==5&&s.pulse<=time){
-   s.pulse=time+400;
-   p.m_5634_(p.m_21233_()*.1f);flash(p);
-   for(var q:pets(p,32))q.m_5634_(q.m_21233_()*.1f);
+   s.pulse=time+Rules.cd(400);
+   p.m_5634_(Rules.heal(p.m_21233_()*.1f));flash(p);
+   for(var q:pets(p,32))q.m_5634_(Rules.heal(q.m_21233_()*.1f));
   }
  }
  static class Ice {UUID owner;long end,next;boolean extended,boss;}
@@ -334,16 +334,16 @@ public final class Powers {
  static final TagKey<EntityType<?>> BOSSES=TagKey.m_203882_(Registries.f_256939_,new ResourceLocation("forge","bosses"));
  public static void seal(LivingEntity t,Entity source,boolean boss){
   var p=owner(source);
-  if(p==null||p==t||owner(t)==p||p.m_7307_(t)||!has(p,"prison"))return;
+  if(p==null||!Rules.allows(p,t)||p==t||owner(t)==p||p.m_7307_(t)||!has(p,"prison"))return;
   long time=now(p);var ice=frozen.get(t);
-  if(ice!=null&&time<ice.next){ice.boss|=boss;return;}
-  ice=new Ice();ice.owner=p.m_20148_();ice.end=time+100;ice.next=time+200;ice.boss=boss;frozen.put(t,ice);RelicEffects.ice(t,100);FrostFX.seal(t);
+  if(ice!=null&&(time<ice.next||time<ice.end)){ice.boss|=boss;return;}
+  ice=new Ice();ice.owner=p.m_20148_();ice.end=time+100;ice.next=time+Rules.cd(200);ice.boss=boss;frozen.put(t,ice);RelicEffects.ice(t,100);FrostFX.seal(t);
  }
  static void living(LivingEvent.LivingTickEvent e){
   var t=e.getEntity();if(t.m_9236_().m_5776_()||frozen.isEmpty())return;
   var ice=frozen.get(t);if(ice==null)return;
   long time=t.m_9236_().m_46467_();
-  if(time>=ice.next){frozen.remove(t);return;}
+  if(time>=ice.next&&time>=ice.end){frozen.remove(t);return;}
   if(time<ice.end&&time%10==0)FrostFX.rime(t);
   if(time<ice.end&&!ice.boss&&t instanceof Mob m&&!m.m_6095_().m_204039_(BOSSES)&&!(m instanceof net.minecraft.world.entity.boss.wither.WitherBoss)&&!(m instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon)){
    m.m_21573_().m_26573_();m.m_20256_(new Vec3(0,Math.min(0,m.m_20184_().f_82480_),0));
@@ -351,7 +351,8 @@ public final class Powers {
   }
  }
  static void splash(ServerPlayer p,LivingEntity t,int range,float amount){
-  for(var x:t.m_9236_().m_6443_(LivingEntity.class,t.m_20191_().m_82400_(range),u->u!=t&&u instanceof Enemy&&!(u instanceof Summoned)&&!p.m_7307_(u)&&u.m_20270_(t)<=range))
+  if(amount<=0)return;
+  for(var x:t.m_9236_().m_6443_(LivingEntity.class,t.m_20191_().m_82400_(range),u->u!=t&&Rules.allows(p,u)&&u instanceof Enemy&&!(u instanceof Summoned)&&!p.m_7307_(u)&&u.m_20270_(t)<=range))
    x.m_6469_(p.m_269291_().m_269264_(),amount);
  }
  static void elements(LivingHurtEvent e,ServerPlayer p,long time){
@@ -363,9 +364,9 @@ public final class Powers {
   if(prison){
    var ice=frozen.get(t);
    if(ice!=null&&time<ice.end&&p.m_20148_().equals(ice.owner)){
-    if(fire){ice.end=time;RelicEffects.ice(t,0);e.setAmount(base*1.5f);FrostFX.melt(t);splash(p,t,5,base*.6f);return;}
-    if(cold){e.setAmount(base*1.25f);if(!ice.extended){ice.end+=40;ice.extended=true;FrostFX.seal(t);RelicEffects.ice(t,(int)(ice.end-time));}}
-    else if(src.m_7640_()==p&&"player".equals(src.m_19385_())){ice.end=time;RelicEffects.ice(t,0);e.setAmount(base*1.35f);FrostFX.shatter(t);}
+    if(fire){ice.end=time;RelicEffects.ice(t,0);e.setAmount(base*(1+Rules.damage(.5f)));FrostFX.melt(t);splash(p,t,5,Rules.damage(base*.6f));return;}
+    if(cold){e.setAmount(base*(1+Rules.damage(.25f)));if(!ice.extended){ice.end+=40;ice.extended=true;FrostFX.seal(t);RelicEffects.ice(t,(int)(ice.end-time));}}
+    else if(src.m_7640_()==p&&"player".equals(src.m_19385_())){ice.end=time;RelicEffects.ice(t,0);e.setAmount(base*(1+Rules.damage(.35f)));FrostFX.shatter(t);}
    }else if(t.m_146890_()&&(ice==null||time>=ice.next)){
     seal(t,p,false);
    }
@@ -373,7 +374,7 @@ public final class Powers {
   if(cold&&t.m_6060_()){
    var s = state(p);
    if (time < s.steam) return;
-   s.steam=time+40;t.m_20095_();FrostFX.steam(t);e.setAmount(e.getAmount()+base*.25f);splash(p,t,3,base*.25f);
+   s.steam=time+Rules.cd(40);t.m_20095_();FrostFX.steam(t);e.setAmount(e.getAmount()+Rules.damage(base*.25f));splash(p,t,3,Rules.damage(base*.25f));
   }
  }
  static void lock(ServerPlayer p,int id){
@@ -385,7 +386,7 @@ public final class Powers {
   if(key.equals("mirror")&&now(p)%10==0){
    p.m_21195_(MobEffects.f_19610_);
    var s=of(p);
-   if(s.lockUntil>now(p)&&TargetingMonocleItem.isActive(item)&&p.m_9236_().m_6815_(s.lock) instanceof LivingEntity t&&t!=p&&owner(t)!=p&&p.m_20270_(t)<=32&&p.m_142582_(t)&&!p.m_7307_(t))
+   if(s.lockUntil>now(p)&&TargetingMonocleItem.isActive(item)&&p.m_9236_().m_6815_(s.lock) instanceof LivingEntity t&&Rules.allows(p,t)&&t!=p&&owner(t)!=p&&p.m_20270_(t)<=32&&p.m_142582_(t)&&!p.m_7307_(t))
     for(var q:pets(p,32))if(q instanceof Doppelganger&&q.m_6779_(t))q.m_6710_(t);
   }
   if(key.equals("wings")&&usingWand(p))of(p);
@@ -405,7 +406,7 @@ public final class Powers {
   var a=p.m_20182_();var b=best.m_20182_();
   if(!p.m_9236_().m_45756_(p,p.m_20191_().m_82383_(b.m_82546_(a)))||!p.m_9236_().m_45756_(best,best.m_20191_().m_82383_(a.m_82546_(b))))return;
   best.m_6021_(a.f_82479_,a.f_82480_,a.f_82481_);p.m_6021_(b.f_82479_,b.f_82480_,b.f_82481_);
-  p.m_7292_(new MobEffectInstance(MobEffects.f_19609_,40));s.swap=now(p)+120;flash(p);flash(best);
+  p.m_7292_(new MobEffectInstance(MobEffects.f_19609_,40));s.swap=now(p)+Rules.cd(120);flash(p);flash(best);
  }
  static void death(LivingDeathEvent e){
   if(!(e.getEntity() instanceof Doppelganger q)||!(q.getTrueOwner() instanceof ServerPlayer p)||!has(p,"mirror"))return;
@@ -419,8 +420,8 @@ public final class Powers {
    var l=c.level();long time=l.m_46467_();var a=c.pos();
    if(time>=c.end()||l.m_7654_()!=e.getServer())return true;
    if(time%5==0){
-    l.m_8767_(net.minecraft.core.particles.ParticleTypes.f_123755_,a.f_82479_,a.f_82480_+.8,a.f_82481_,20,1.2,.6,1.2,.02);
-    for(var t:l.m_6443_(LivingEntity.class,new net.minecraft.world.phys.AABB(a,a).m_82400_(3),x->x instanceof Enemy&&!(x instanceof Summoned)&&!x.m_20148_().equals(c.owner())&&x.m_20182_().m_82554_(a)<=3))
+    if(Rules.visuals())l.m_8767_(net.minecraft.core.particles.ParticleTypes.f_123755_,a.f_82479_,a.f_82480_+.8,a.f_82481_,20,1.2,.6,1.2,.02);
+    for(var t:l.m_6443_(LivingEntity.class,new net.minecraft.world.phys.AABB(a,a).m_82400_(3),x->x instanceof Enemy&&Rules.allows(c.owner(),x)&&!(x instanceof Summoned)&&!x.m_20148_().equals(c.owner())&&x.m_20182_().m_82554_(a)<=3))
      t.m_7292_(new MobEffectInstance(MobEffects.f_19610_,25));
    }
    return false;

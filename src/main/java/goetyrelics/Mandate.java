@@ -45,6 +45,9 @@ public final class Mandate extends Seven {
     m_19472_(stats[i],key,values[i],i==3?AttributeModifier.Operation.ADDITION:AttributeModifier.Operation.MULTIPLY_TOTAL);
    }
   }
+  @Override public double m_7048_(int level,AttributeModifier modifier){
+   return Rules.enabled("mandate")?super.m_7048_(level,modifier)*(armyBuff?Rules.army():1):0;
+  }
   // Refresh runs remove then add. Scale both ways, even when the effect
   // is still in the effect map (e.g. removeAllEffects).
   private void change(LivingEntity e,AttributeMap attrs,int level,boolean add){
@@ -210,7 +213,7 @@ public final class Mandate extends Seven {
   return armies.containsKey(p)&&p.m_6084_()&&!p.m_5833_()&&has(p,"mandate");
  }
  static boolean eligible(ServerPlayer p,LivingEntity v){
-  return v!=p&&v.m_6084_()&&!v.m_213877_()&&!v.m_5833_()&&p.m_9236_()==v.m_9236_()
+  return Rules.allows(p,v)&&v!=p&&v.m_6084_()&&!v.m_213877_()&&!v.m_5833_()&&p.m_9236_()==v.m_9236_()
    &&!p.m_7307_(v)&&!v.m_7307_(p)
    &&!(v instanceof IOwned owned&&owned.getMasterOwner()==p)
    &&!(v instanceof OwnableEntity pet&&pet.m_269323_()==p);
@@ -240,7 +243,7 @@ public final class Mandate extends Seven {
  @Override public void onUnequip(SlotContext ctx,ItemStack to,ItemStack from){if(ctx.entity() instanceof ServerPlayer p)clear(p);}
  @Override public void curioTick(SlotContext ctx,ItemStack s){
   if(!(ctx.entity() instanceof ServerPlayer p))return;
-  if(!p.m_6084_()||p.m_5833_()){clear(p);return;}
+  if(!Rules.enabled("mandate")||!p.m_6084_()||p.m_5833_()){clear(p);return;}
   var a=armies.computeIfAbsent(p,k->new Army());long t=now(p);
   if(t>=a.nextCheck)a.update(p,t);
   else if(a.focus!=null&&(t>=a.until||!a.focus.m_6084_()))a.stop();
@@ -248,7 +251,7 @@ public final class Mandate extends Seven {
  public static LivingEntity redirect(Mob m,LivingEntity target){
   if(!(target instanceof ServerPlayer p)||m.m_9236_()!=p.m_9236_())return target;
   Army a=armies.get(p);if(a==null||a.guards.isEmpty()||!active(p)||m.m_7307_(p))return p;
-  if(m instanceof Summoned own&&own.getTrueOwner()==p)return p;
+  if(!Rules.allows(p,m)||m instanceof Summoned own&&own.getTrueOwner()==p)return p;
   long t=now(p);if(t>=a.nextReset){a.load.clear();a.assigned.clear();a.nextReset=t+60;}
   var cached=a.assigned.get(m);
   if(cached!=null&&cached.until()>t&&valid(p,cached.guard())&&!m.m_7307_(cached.guard()))return cached.guard();
@@ -298,29 +301,31 @@ public final class Mandate extends Seven {
   if(Pursuit.ghost(e.getSource()))return;
   if(e.getAmount()<=0)return;
   var src=e.getSource().m_7639_();var v=e.getEntity();
-  if(src instanceof Summoned && v.m_21023_(MARK.get()))e.setAmount(e.getAmount()*1.1f);
+  if(src instanceof Summoned pet&&pet.getTrueOwner() instanceof ServerPlayer caster&&!Rules.allows(caster,v))return;
+  if(Rules.enabled("mandate")&&src instanceof Summoned && v.m_21023_(MARK.get()))e.setAmount(e.getAmount()*(1+Rules.damage(.10f)));
   if(src instanceof Summoned q&&!drums.isEmpty()&&q.getTrueOwner() instanceof ServerPlayer owner){
    var d=drums.get(owner);
-   if(d!=null&&d.focus==v&&d.live(owner,now(owner)))e.setAmount(e.getAmount()*1.15f);
+   if(d!=null&&d.focus==v&&d.live(owner,now(owner)))e.setAmount(e.getAmount()*(1+Rules.damage(.15f)));
   }
   if(!(src instanceof ServerPlayer p)||!eligible(p,v)||!p.m_6084_()||p.m_5833_())return;
   if(has(p,"drum"))drums.computeIfAbsent(p,k->new Order(24,100)).order(p,v);
   if(!has(p,"mandate"))return;
   var army = armies.computeIfAbsent(p,k->new Army());
   v.m_7292_(new MobEffectInstance(MARK.get(),200,0,false,false,true));
+  Feedback.MARK.trigger(p,v);
   army.order(p,v);
  }
  static void victory(LivingDeathEvent e){
   if(e.getEntity().m_9236_().m_5776_()||!(e.getEntity() instanceof Enemy)||!(e.getSource().m_7639_() instanceof Summoned q)||q==e.getEntity()||!(q.getTrueOwner() instanceof ServerPlayer p))return;
   if (!active(p)) {
-   if (has(p, "legion")) q.m_5634_(2F);
+   if (has(p, "legion")) q.m_5634_(Rules.heal(2F));
    return;
   }
   if (!q.m_6084_() || q.m_7307_(e.getEntity())) return;
   var a = armies.get(p);
   long t=now(p);
-  if(t>=a.fed.getOrDefault(q,0L)){q.m_5634_(3);a.fed.put(q,t+20);}
-  if(t>=a.nextHeal){p.m_5634_(1);a.nextHeal=t+20;}
+  if(t>=a.fed.getOrDefault(q,0L)){q.m_5634_(Rules.heal(3));a.fed.put(q,t+Rules.cd(20));}
+  if(t>=a.nextHeal){p.m_5634_(Rules.heal(1));a.nextHeal=t+Rules.cd(20);}
  }
 }
 

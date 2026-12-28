@@ -30,6 +30,7 @@ final class Legacy {
  static final class Balance extends ConfluentJadeItem {
   @Override public Rarity m_41460_(ItemStack s){return FusionStyle.rarity(this,super.m_41460_(s));}
   @Override public Multimap<Attribute,AttributeModifier> getAttributeModifiers(SlotContext c,UUID u,ItemStack s){
+   if(!Rules.enabled("balance"))return com.google.common.collect.ImmutableMultimap.of();
    return ((ICurioItem)Fusion.lookup("goeticlegacy:jade_amulet")).getAttributeModifiers(c,u,s);
   }
   @Override public void m_7373_(ItemStack s,Level l,List<Component> t,TooltipFlag f){super.m_7373_(s,l,t,f);FusionStyle.source("goetyrelics:prism",s,l,t,f);Fusion.tip("balance",s,t);}
@@ -45,8 +46,9 @@ final class Legacy {
    return SchoolAccessoryEffectProvider.super.getAttributesTooltip(out,s);
   }
   private NamelessScrollItem original(){return (NamelessScrollItem)Fusion.lookup("goeticlegacy:nameless_scrow");}
-  public List<ServantSchoolEffect> servantSchoolEffects(ItemStack s){return original().servantSchoolEffects(s);}
+  public List<ServantSchoolEffect> servantSchoolEffects(ItemStack s){return Rules.enabled("requiem")?original().servantSchoolEffects(s):List.of();}
   public List<ServantSchoolEffect> servantSchoolEffects(ItemEffectContext c){
+   if(!Rules.enabled("requiem"))return List.of();
    var effects=original().servantSchoolEffects(c.stack());
    if(!c.correctionEnabled(NamelessScrollItem.CORRECTION))return effects;
    var cfg=com.qoocies.goeticlegacy.Config.SCROLLS;
@@ -58,9 +60,10 @@ final class Legacy {
     })).toList();
   }
   public InteractionResultHolder<ItemStack> m_7203_(Level l,Player p,InteractionHand h){
+   if(!Rules.enabled("requiem"))return super.m_7203_(l,p,h);
    return Fusion.lookup("goeticlegacy:knot_scrow").m_7203_(l,p,h);
   }
-  @Override public void curioTick(SlotContext c,ItemStack s){if(c.entity() instanceof net.minecraft.server.level.ServerPlayer p)Powers.share(p,s);}
+  @Override public void curioTick(SlotContext c,ItemStack s){if(Rules.enabled("requiem")&&c.entity() instanceof net.minecraft.server.level.ServerPlayer p)Powers.share(p,s);}
   @Override public void onUnequip(SlotContext c,ItemStack to,ItemStack from){
    for(String id:List.of("knot_scrow","briar_scrow"))((ICurioItem)Fusion.lookup("goeticlegacy:"+id)).onUnequip(c,to,from);
   }

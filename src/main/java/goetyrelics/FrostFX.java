@@ -10,13 +10,15 @@ import static net.minecraft.core.particles.ParticleTypes.*;
 
 final class FrostFX {
  private static void sound(LivingEntity t,String key,float pitch){
+  if(!Rules.audio())return;
   var sound=ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("minecraft",key));
   if(sound!=null)t.m_9236_().m_5594_(null,t.m_20183_(),sound,SoundSource.PLAYERS,.85f,pitch);
  }
  private static void burst(LivingEntity t,SimpleParticleType type,int n,double speed){
-  ((ServerLevel)t.m_9236_()).m_8767_(type,t.m_20185_(),t.m_20186_()+t.m_20206_()*.5,t.m_20189_(),n,.32,.44,.32,speed);
+  if(Rules.visuals())((ServerLevel)t.m_9236_()).m_8767_(type,t.m_20185_(),t.m_20186_()+t.m_20206_()*.5,t.m_20189_(),n,.32,.44,.32,speed);
  }
  private static void ring(LivingEntity t,SimpleParticleType type,double radius,double h,int n,double outward,double up){
+  if(!Rules.visuals())return;
   var level=(ServerLevel)t.m_9236_();
   for(int i=0;i<n;i++){
    double a=2*Math.PI*i/n+t.f_19797_*.14,x=Math.cos(a),z=Math.sin(a);
@@ -35,7 +37,7 @@ final class FrostFX {
  static void shatter(LivingEntity t){
   burst(t,f_175821_,30,.26);
   var shards=new BlockParticleOption(f_123794_,net.minecraft.world.level.block.Blocks.f_50568_.m_49966_());
-  ((ServerLevel)t.m_9236_()).m_8767_(shards,t.m_20185_(),t.m_20186_()+t.m_20206_()*.5,t.m_20189_(),24,.42,.5,.42,.28);
+  if(Rules.visuals())((ServerLevel)t.m_9236_()).m_8767_(shards,t.m_20185_(),t.m_20186_()+t.m_20206_()*.5,t.m_20189_(),24,.42,.5,.42,.28);
   ring(t,f_123810_,.4,.85,12,.24,.06);
   sound(t,"block.glass.break",.82f);
  }

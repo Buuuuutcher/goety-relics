@@ -4,11 +4,12 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="goetyrelics"
-version="2.7.0"
-displayName="诡厄遗饰"
+version="2.8.0"
+displayName="Goety Relics"
 logoFile="assets/goetyrelics/logo.png"
 logoBlur=false
 description="""在黑暗祭坛锻造遗饰，强化法术、统领仆从。安装兼容的诡厄巫法附属可解锁更多仪式。
+
 Forge relics at the Dark Altar to empower spells and command servants. Compatible Goety add-ons unlock additional rituals."""
 
 [[dependencies.goetyrelics]]
@@ -35,7 +36,7 @@ side="BOTH"
 [[dependencies.goetyrelics]]
 modId="goety"
 mandatory=true
-versionRange="[2.5.61.1,)"
+versionRange="[2.5.61.1,3.0.0)"
 ordering="AFTER"
 side="BOTH"
 

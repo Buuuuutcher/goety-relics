@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "goetyrelics:mandate",
+    {
+      "id": "goetyrelics:eclipse",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:balance",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:requiem",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:bane",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:prison",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:wings",
+      "required": false
+    }
+  ]
+}

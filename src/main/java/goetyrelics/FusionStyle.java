@@ -51,14 +51,14 @@ final class FusionStyle {
  }
  static String key(ItemStack s){return net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.m_41720_()).m_135815_();}
  static void armyTooltip(String k,List<Component> lines){
-  lines.add(Component.m_237115_("tip.goetyrelics.recruit.armor"));
+  lines.add(Tips.text("tip.goetyrelics.recruit.armor"));
   int rank="mandate".equals(k)?Mustering.MANDATE:"legion".equals(k)?Mustering.STANDARD:Mustering.SIGNET;
-  lines.add(Component.m_237110_("tip.goetyrelics.recruit.diamond",Mustering.diamond(rank)+"%"));
-  lines.add(Component.m_237110_("tip.goetyrelics.recruit.weapon",Mustering.weapon(rank)+"%"));
-  if(rank>=Mustering.STANDARD)lines.add(Component.m_237115_("tip.goetyrelics.recruit.enchant."+k));
-  lines.add(Component.m_237115_("tip.goetyrelics.recruit.xp"));
-  if("legion".equals(k))lines.add(Component.m_237115_("tip.goetyrelics.recruit.kill"));
-  if(!"muster".equals(k)&&Recruitment.hasReduction())lines.add(Component.m_237115_("tip.goetyrelics.recruit.invul"));
+  lines.add(Tips.text("tip.goetyrelics.recruit.diamond",Mustering.diamond(rank)+"%"));
+  lines.add(Tips.text("tip.goetyrelics.recruit.weapon",Mustering.weapon(rank)+"%"));
+  if(rank>=Mustering.STANDARD)lines.add(Tips.text("tip.goetyrelics.recruit.enchant."+k));
+  lines.add(Tips.text("tip.goetyrelics.recruit.xp"));
+  if("legion".equals(k))lines.add(Tips.text("tip.goetyrelics.recruit.kill"));
+  if(!"muster".equals(k)&&Recruitment.hasReduction())lines.add(Tips.text("tip.goetyrelics.recruit.invul"));
  }
  static void inheritedTooltip(ItemStack s,Level l,List<Component> lines,TooltipFlag f,String[] fallback){
   String k=key(s);
@@ -66,10 +66,10 @@ final class FusionStyle {
   int start=lines.size();
   parts(k,s,l,lines,f);
   if(start==lines.size()){
-   for(String line:fallback)lines.add(Component.m_237115_(line));
+   for(String line:fallback)lines.add(Tips.text(line));
    return;
   }
-  if(k.equals("watch"))lines.add(Component.m_237115_("tip.goetyrelics.watch.repel"));
+  if(k.equals("watch"))lines.add(Tips.text("tip.goetyrelics.watch.repel"));
   if(k.equals("fault")&&net.minecraftforge.fml.ModList.get().isLoaded("goetyawaken"))
    lines.add(Component.m_237115_("info.goetyawaken.ring_of_force").m_130940_(net.minecraft.ChatFormatting.BLUE));
  }

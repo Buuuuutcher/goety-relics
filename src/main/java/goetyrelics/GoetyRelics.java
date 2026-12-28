@@ -45,11 +45,12 @@ public class GoetyRelics {
   });
  }
  static void equip(CurioEquipEvent event) {
-  if (Fusion.deny(event.getSlotContext().entity(), event.getStack())) event.setResult(Event.Result.DENY);
+  if (Rules.blocked(event.getStack()) || Fusion.deny(event.getSlotContext().entity(), event.getStack())) event.setResult(Event.Result.DENY);
  }
  static class Relic extends Item implements ICurioItem{
   @Override public Rarity m_41460_(ItemStack stack){return FusionStyle.rarity(this,super.m_41460_(stack));}
   @Override public Multimap<Attribute,AttributeModifier> getAttributeModifiers(SlotContext ctx,UUID slot,ItemStack stack){
+   if(Rules.blocked(stack))return com.google.common.collect.ImmutableMultimap.of();
    if(this==items.get("legion")||this==items.get("mandate"))return Recruitment.modifiers(slot);
    return ICurioItem.super.getAttributeModifiers(ctx,slot,stack);
   }
@@ -72,11 +73,13 @@ public class GoetyRelics {
    return item == null ? super.getAttributesTooltip(lines, stack) : item.getAttributesTooltip(lines, stack);
   }
   @Override public void curioTick(SlotContext context, ItemStack stack) {
+   if(!Rules.enabled("skip"))return;
    var item = ribbon();
    if (item != null) item.curioTick(context, stack);
   }
   @Override public Multimap<Attribute, AttributeModifier> getAttributeModifiers(SlotContext context, UUID id, ItemStack stack) {
    var item = ribbon();
+   if(!Rules.enabled("skip"))return com.google.common.collect.ImmutableMultimap.of();
    return item == null ? super.getAttributeModifiers(context, id, stack) : item.getAttributeModifiers(context, id, stack);
   }
  }
@@ -104,13 +107,13 @@ public class GoetyRelics {
   registry.register(bus);
   Mandate.register(bus);
   RelicEffects.register(bus);
-  Pursuit.register(bus);Seven.init();Powers.init();Codex.init(bus);
+  Pursuit.register(bus);Seven.init();Powers.init();Codex.init(bus);Rules.register(bus);
  }
  static final class Glove extends Relic {}
 
  private static boolean matchesProvider(ItemStack stack, Set<String> providers) {
   var id = ForgeRegistries.ITEMS.getKey(stack.m_41720_());
-  return id != null && id.m_135827_().equals("goetyrelics") && providers.contains(id.m_135815_());
+  return id != null && Rules.enabled(id.m_135815_()) && id.m_135827_().equals("goetyrelics") && providers.contains(id.m_135815_());
  }
 
  public static boolean supplies(net.minecraft.world.entity.LivingEntity wearer, Item requested) {

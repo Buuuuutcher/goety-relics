@@ -1,0 +1,68 @@
+{
+  "replace": false,
+  "values": [
+    "goetyrelics:avarice",
+    {
+      "id": "goetyrelics:balance",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:bane",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:barrage",
+      "required": false
+    },
+    "goetyrelics:bell",
+    {
+      "id": "goetyrelics:caldera",
+      "required": false
+    },
+    "goetyrelics:claw",
+    "goetyrelics:codex",
+    "goetyrelics:drum",
+    {
+      "id": "goetyrelics:eclipse",
+      "required": false
+    },
+    "goetyrelics:ember",
+    "goetyrelics:fault",
+    "goetyrelics:flute",
+    "goetyrelics:ghost_ring",
+    "goetyrelics:grasp",
+    {
+      "id": "goetyrelics:heart",
+      "required": false
+    },
+    "goetyrelics:legion",
+    "goetyrelics:mandate",
+    "goetyrelics:mirror",
+    "goetyrelics:muster",
+    "goetyrelics:pact",
+    "goetyrelics:prism",
+    {
+      "id": "goetyrelics:prison",
+      "required": false
+    },
+    "goetyrelics:reins",
+    {
+      "id": "goetyrelics:requiem",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:skip",
+      "required": false
+    },
+    "goetyrelics:supper",
+    {
+      "id": "goetyrelics:veil",
+      "required": false
+    },
+    "goetyrelics:watch",
+    {
+      "id": "goetyrelics:wings",
+      "required": false
+    }
+  ]
+}

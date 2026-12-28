@@ -24,7 +24,7 @@ public final class Codex extends FocusPack {
   @Override public Rarity m_41460_(ItemStack s){return FusionStyle.rarity(this,super.m_41460_(s));}
  static final DeferredRegister<MenuType<?>> menus=DeferredRegister.create(ForgeRegistries.MENU_TYPES,"goetyrelics");
  static final RegistryObject<MenuType<Page>> type=menus.register("codex",()->IForgeMenuType.create((id,inv,b)->new Page(id,inv,ItemStack.f_41583_)));
- static final net.minecraftforge.network.simple.SimpleChannel channel=NetworkRegistry.newSimpleChannel(new ResourceLocation("goetyrelics","actions"),()->"1","1"::equals,"1"::equals);
+ static final net.minecraftforge.network.simple.SimpleChannel channel=NetworkRegistry.newSimpleChannel(new ResourceLocation("goetyrelics","actions"),()->"2","2"::equals,"2"::equals);
  record Action(int key,int value){}
  static void init(net.minecraftforge.eventbus.api.IEventBus bus){
   menus.register(bus);
@@ -74,7 +74,7 @@ public final class Codex extends FocusPack {
    handler=s.m_41619_()?new ItemStackHandler(48):FocusBagItemHandler.get(s);
    for(int i=0;i<48;i++)m_38897_(new SlotItemHandler(handler,i,9+i%12*18,20+i/12*18){
     @Override public boolean m_8010_(Player p){return !FocusReservation.isReserved(m_7993_());}
-    @Override public boolean m_5857_(ItemStack t){return t.m_41720_() instanceof com.Polarice3.Goety.api.items.magic.IFocus&&!FocusReservation.isReserved(t)&&super.m_5857_(t);}
+    @Override public boolean m_5857_(ItemStack t){return Rules.enabled("codex")&&t.m_41720_() instanceof com.Polarice3.Goety.api.items.magic.IFocus&&!FocusReservation.isReserved(t)&&super.m_5857_(t);}
     @Override public int m_6641_(){return 1;}
    });
    for(int i=0;i<36;i++)m_38897_(new Slot(inv,(i+9)%36,36+i%9*18,i>=27?181:123+i/9*18){
@@ -99,7 +99,7 @@ public final class Codex extends FocusPack {
    return false;
   }
   @Override public boolean m_6366_(Player p,int id){
-   if(!m_6875_(p)||book.m_41619_())return false;
+   if(!Rules.enabled("codex")||!m_6875_(p)||book.m_41619_())return false;
    if(id==0)group(p,book);
    else if(id>0&&id<=8){
     int slot=data.m_6413_(id-1)-1;
@@ -111,7 +111,7 @@ public final class Codex extends FocusPack {
   @Override public void m_150399_(int index,int button,ClickType mode,Player p){
    if(!m_6875_(p))return;
    if(mode==ClickType.SWAP){
-    if(index>=0&&index<48&&button>=0&&button<8&&!book.m_41619_()){
+    if(Rules.enabled("codex")&&index>=0&&index<48&&button>=0&&button<8&&!book.m_41619_()){
      var t=book.m_41784_();t.m_128379_("WheelAll",false);String key=ref(t,button);
      if(handler.getStackInSlot(index).m_41619_()||t.m_128451_(key)==index+1)t.m_128473_(key);
      else t.m_128405_(key,index+1);
@@ -123,7 +123,7 @@ public final class Codex extends FocusPack {
    super.m_150399_(index,button,mode,p);refresh();
   }
   @Override public ItemStack m_7648_(Player p,int i){
-   if(i<0||i>=84)return ItemStack.f_41583_;
+   if((!Rules.enabled("codex")&&i>=48)||i<0||i>=84)return ItemStack.f_41583_;
    var slot=m_38853_(i);var stack=slot.m_7993_();
    if(stack.m_41619_()||!slot.m_8010_(p)||stack.m_41720_() instanceof Codex)return ItemStack.f_41583_;
    var copy=stack.m_41777_();
