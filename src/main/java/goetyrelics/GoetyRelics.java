@@ -80,10 +80,6 @@ public class GoetyRelics {
    return item == null ? super.getAttributeModifiers(context, id, stack) : item.getAttributeModifiers(context, id, stack);
   }
  }
- static void creative(net.minecraftforge.event.BuildCreativeModeTabContentsEvent event){
-
-  if(event.getTabKey().equals(CreativeModeTabs.f_256797_))for(Item i:items.values())event.accept(()->i);
- }
  public GoetyRelics(){
   var bus=FMLJavaModLoadingContext.get().getModEventBus();
   var tabs=DeferredRegister.create(net.minecraft.core.registries.Registries.f_279569_,"goetyrelics");
@@ -108,7 +104,7 @@ public class GoetyRelics {
   registry.register(bus);
   Mandate.register(bus);
   RelicEffects.register(bus);
-  Pursuit.register(bus);Seven.init();Powers.init();Codex.init(bus);bus.addListener(GoetyRelics::creative);
+  Pursuit.register(bus);Seven.init();Powers.init();Codex.init(bus);
  }
  static final class Glove extends Relic {}
 
