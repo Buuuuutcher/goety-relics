@@ -5,8 +5,8 @@
     "item": "minecraft:enchanted_golden_apple"
   },
   "craftType": "magic",
-  "soulCost": 10,
-  "duration": 20,
+  "soulCost": 40,
+  "duration": 30,
   "ingredients": [
     {
       "tag": "farmersdelight:feasts"

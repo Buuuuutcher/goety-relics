@@ -5,8 +5,8 @@
     "item": "goeticlegacy:knot_scrow"
   },
   "craftType": "magic",
-  "soulCost": 25,
-  "duration": 30,
+  "soulCost": 60,
+  "duration": 40,
   "ingredients": [
     {
       "item": "goeticlegacy:nameless_scrow"

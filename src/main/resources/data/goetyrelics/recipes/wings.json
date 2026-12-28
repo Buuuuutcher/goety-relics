@@ -5,8 +5,8 @@
     "item": "goety_revelation:gold_feather"
   },
   "craftType": "magic",
-  "soulCost": 25,
-  "duration": 30,
+  "soulCost": 40,
+  "duration": 35,
   "ingredients": [
     {
       "item": "goety:star_amulet"

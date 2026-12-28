@@ -5,8 +5,8 @@
     "item": "goetyrelics:muster"
   },
   "craftType": "necroturgy",
-  "soulCost": 25,
-  "duration": 20,
+  "soulCost": 35,
+  "duration": 30,
   "ingredients": [
     {
       "item": "goety:animation_core"

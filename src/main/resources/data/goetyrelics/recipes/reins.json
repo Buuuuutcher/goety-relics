@@ -5,7 +5,7 @@
     "item": "minecraft:saddle"
   },
   "craftType": "necroturgy",
-  "soulCost": 5,
+  "soulCost": 6,
   "duration": 20,
   "ingredients": [
     {

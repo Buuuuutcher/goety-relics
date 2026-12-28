@@ -5,8 +5,8 @@
     "item": "goetyrelics:claw"
   },
   "craftType": "forge",
-  "soulCost": 6,
-  "duration": 30,
+  "soulCost": 75,
+  "duration": 40,
   "ingredients": [
     {
       "item": "goetyrelics:bell"

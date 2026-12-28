@@ -6,7 +6,7 @@
   },
   "craftType": "magic",
   "soulCost": 20,
-  "duration": 20,
+  "duration": 25,
   "ingredients": [
     {
       "item": "goety:chill_fabric"

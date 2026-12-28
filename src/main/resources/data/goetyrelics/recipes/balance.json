@@ -5,8 +5,8 @@
     "item": "goeticlegacy:confluent_jade"
   },
   "craftType": "magic",
-  "soulCost": 25,
-  "duration": 30,
+  "soulCost": 75,
+  "duration": 40,
   "ingredients": [
     {
       "item": "goeticlegacy:jade_amulet"

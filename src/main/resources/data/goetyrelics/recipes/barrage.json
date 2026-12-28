@@ -5,8 +5,8 @@
     "item": "goetyawaken:gatling_charm"
   },
   "craftType": "storm",
-  "soulCost": 10,
-  "duration": 20,
+  "soulCost": 20,
+  "duration": 25,
   "ingredients": [
     {
       "item": "goetyawaken:detonation_ring"

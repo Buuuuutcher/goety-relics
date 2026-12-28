@@ -5,7 +5,7 @@
     "item": "goety:grave_glove"
   },
   "craftType": "forge",
-  "soulCost": 3,
+  "soulCost": 10,
   "duration": 20,
   "ingredients": [
     {

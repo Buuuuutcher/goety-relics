@@ -5,8 +5,8 @@
     "item": "goetyrelics:fault"
   },
   "craftType": "geoturgy",
-  "soulCost": 25,
-  "duration": 20,
+  "soulCost": 35,
+  "duration": 30,
   "ingredients": [
     {
       "item": "goetyawaken:fang_art"
