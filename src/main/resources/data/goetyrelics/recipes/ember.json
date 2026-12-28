@@ -6,7 +6,7 @@
   },
   "craftType": "magic",
   "soulCost": 15,
-  "duration": 20,
+  "duration": 25,
   "ingredients": [
     {
       "item": "minecraft:blue_ice"

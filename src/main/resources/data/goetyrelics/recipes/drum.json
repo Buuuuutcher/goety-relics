@@ -5,8 +5,8 @@
     "item": "goety:command_horn"
   },
   "craftType": "necroturgy",
-  "soulCost": 10,
-  "duration": 20,
+  "soulCost": 12,
+  "duration": 25,
   "ingredients": [
     {
       "item": "minecraft:note_block"

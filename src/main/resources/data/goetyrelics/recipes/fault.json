@@ -5,8 +5,8 @@
     "item": "goety:amethyst_necklace"
   },
   "craftType": "geoturgy",
-  "soulCost": 5,
-  "duration": 12,
+  "soulCost": 10,
+  "duration": 20,
   "ingredients": [
     {
       "item": "goety:ring_of_force"

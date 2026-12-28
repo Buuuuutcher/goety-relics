@@ -5,7 +5,7 @@
     "item": "goetyawaken:ripplewalk"
   },
   "craftType": "sky",
-  "soulCost": 10,
+  "soulCost": 15,
   "duration": 20,
   "ingredients": [
     {

@@ -5,8 +5,8 @@
     "item": "goety_ladder:clear_charm"
   },
   "craftType": "magic",
-  "soulCost": 25,
-  "duration": 30,
+  "soulCost": 50,
+  "duration": 35,
   "ingredients": [
     {
       "item": "goety_ladder:ill_charm"

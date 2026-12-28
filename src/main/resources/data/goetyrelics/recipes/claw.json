@@ -5,8 +5,8 @@
     "item": "goetyrelics:ghost_ring"
   },
   "craftType": "forge",
-  "soulCost": 4,
-  "duration": 20,
+  "soulCost": 12,
+  "duration": 25,
   "ingredients": [
     {
       "item": "goety:soul_ruby"

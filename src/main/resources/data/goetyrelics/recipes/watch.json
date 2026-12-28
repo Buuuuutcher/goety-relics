@@ -6,7 +6,7 @@
   },
   "craftType": "magic",
   "soulCost": 5,
-  "duration": 12,
+  "duration": 20,
   "ingredients": [
     {
       "item": "goety:feline_amulet"

@@ -6,7 +6,7 @@
   },
   "craftType": "necroturgy",
   "soulCost": 25,
-  "duration": 20,
+  "duration": 25,
   "ingredients": [
     {
       "item": "goety:spirit_fabric"

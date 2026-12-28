@@ -5,8 +5,8 @@
     "item": "goetyrelics:veil"
   },
   "craftType": "forge",
-  "soulCost": 6,
-  "duration": 30,
+  "soulCost": 90,
+  "duration": 45,
   "ingredients": [
     {
       "item": "goetyrelics:grasp"
