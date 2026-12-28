@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "goetyrelics:bell"
+    },
+    "title": {
+      "translate": "advancement.goetyrelics.fusion.title"
+    },
+    "description": {
+      "translate": "advancement.goetyrelics.fusion.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "goetyrelics:advancement_fusion"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "goetyrelics:root"
+}

@@ -26,9 +26,10 @@ class Seven extends GoetyRelics.Relic {
  Seven(String key,String... lines){super(lines);k=key;}
  @Override public void m_7373_(ItemStack stack,net.minecraft.world.level.Level level,List<Component> text,TooltipFlag flag){
   if(k.equals("mandate"))FusionStyle.armyTooltip(k,text);
-  for(String line:lines)text.add(Component.m_237115_(line));
+  for(String line:lines)text.add(Tips.text(line));
  }
  static boolean has(LivingEntity p,String key){
+  if(!Rules.enabled(key))return false;
   if(key.equals("prism")&&Fusion.active(p,"balance"))return true;
   var i=GoetyRelics.items.get(key);
   return i!=null&&CuriosApi.getCuriosInventory(p).map(h->h.isEquipped(i)).orElse(false);
@@ -56,7 +57,7 @@ class Seven extends GoetyRelics.Relic {
  static State state(ServerPlayer p){return states.computeIfAbsent(p,x->new State());}
  static long now(ServerPlayer p){return p.m_9236_().m_46467_();}
  static void flash(LivingEntity t){
-  if(t.m_9236_() instanceof ServerLevel l)l.m_8767_(ParticleTypes.f_123796_,t.m_20185_(),t.m_20186_()+1,t.m_20189_(),12,.45,.35,.45,.045);
+  if(Rules.visuals()&&t.m_9236_() instanceof ServerLevel l)l.m_8767_(ParticleTypes.f_123796_,t.m_20185_(),t.m_20186_()+1,t.m_20189_(),12,.45,.35,.45,.045);
  }
  static void say(ServerPlayer p,String key,Object... args){p.m_5661_(Component.m_237110_(key,args),true);}
  static List<Summoned> pets(ServerPlayer p,int rad){
@@ -69,7 +70,7 @@ class Seven extends GoetyRelics.Relic {
   if(e.getAmount()<=0||e.getEntity().m_9236_().m_5776_())return;
   var src=e.getSource();var t=e.getEntity();var a=src.m_7639_();
   Powers.hit(e);
-  if(!(a instanceof ServerPlayer p)||t==p||p.m_7307_(t))return;
+  if(!(a instanceof ServerPlayer p)||!Rules.allows(p,t)||t==p||p.m_7307_(t))return;
   Powers.elements(e,p,now(p));
  }
  static void save(LivingDeathEvent e){
@@ -78,8 +79,8 @@ class Seven extends GoetyRelics.Relic {
   if(d.m_128454_("MoonPactUntil")>time)return;
   for(var q:pets(p,12)){
    if(!Recruitment.eligible(q))continue;
-   d.m_128356_("MoonPactUntil",time+2400);q.m_146870_();e.setCanceled(true);
-   p.m_21153_(Math.max(1,p.m_21233_()*.30f));flash(p);p.m_5661_(Component.m_237115_("message.goetyrelics.pact"),true);return;
+   d.m_128356_("MoonPactUntil",time+Rules.cd(2400));q.m_146870_();e.setCanceled(true);
+   p.m_21153_(Math.max(1,Rules.heal(p.m_21233_()*.30f)));Feedback.PACT.trigger(p,p);p.m_5661_(Component.m_237115_("message.goetyrelics.pact"),true);return;
   }
  }
  static void cast(ServerPlayer p,com.Polarice3.Goety.api.magic.ISpell spell){
@@ -92,8 +93,9 @@ class Seven extends GoetyRelics.Relic {
   boolean switchSchool=s.primed>t&&!school.equals(s.school);
   if(t>=s.primed||switchSchool){
    if(switchSchool){
+    if(s.steps==2)Feedback.PRISM.trigger(p,p);
     s.steps=Math.min(3,s.steps+1);s.chain=t+160;
-    say(p,"message.goetyrelics.resonance",s.steps,s.steps*10+"%");
+    say(p,"message.goetyrelics.resonance",s.steps,Tips.number(Rules.damage(s.steps*10))+"%");
    }else{
     say(p,"message.goetyrelics.prism",general?Component.m_237115_("message.goetyrelics.general"):type.getName());
    }
@@ -124,15 +126,16 @@ class Seven extends GoetyRelics.Relic {
   }
  }
  @Override public void curioTick(SlotContext c,ItemStack stack){
+  if(!Rules.enabled(k))return;
   if(!(c.entity() instanceof ServerPlayer p))return;
   long time=now(p);
   if(k.equals("reins")&&time%20==0&&p.m_20202_() instanceof LivingEntity h&&h.m_6084_()){
    h.m_7292_(new MobEffectInstance(MobEffects.f_19596_,45,0,false,false,true));
    h.m_7292_(new MobEffectInstance(MobEffects.f_19606_,45,0,false,false,true));
-   if(time%100==0 && h.m_21223_()<h.m_21233_() && SEHelper.getSESouls(p)>=1 && SEHelper.decreaseSESouls(p,1))h.m_5634_(2F);
+   if(time%100==0 && h.m_21223_()<h.m_21233_() && SEHelper.getSESouls(p)>=1 && SEHelper.decreaseSESouls(p,1))h.m_5634_(Rules.heal(2F));
   }
   if(k.equals("heart")&&time%100==0){
-   int layers=state(p).food(time);if(layers>0)p.m_5634_(.5f*layers);
+   int layers=state(p).food(time);if(layers>0)p.m_5634_(Rules.heal(.5f*layers));
   }
   if(!k.equals("flute"))return;
   State s=state(p);
@@ -153,9 +156,9 @@ class Seven extends GoetyRelics.Relic {
     }
    }
   }
-  if(count>0){s.recall=time+400;flash(p);
+  if(count>0){s.recall=time+Rules.cd(400);flash(p);
    var note=ForgeRegistries.SOUND_EVENTS.getValue(new ResourceLocation("minecraft","block.note_block.flute"));
-   if(note!=null)p.m_9236_().m_5594_(null,p.m_20183_(),note,net.minecraft.sounds.SoundSource.PLAYERS,1f,.8f);}
+   if(Rules.audio()&&note!=null)p.m_9236_().m_5594_(null,p.m_20183_(),note,net.minecraft.sounds.SoundSource.PLAYERS,1f,.8f);}
   say(p,"message.goetyrelics.recall",count);
  }
 }

@@ -2,6 +2,7 @@
 net/minecraftforge/forge/1.20.1-47.4.23/forge-1.20.1-47.4.23-client.jar
 net/minecraftforge/forge/1.20.1-47.4.23/forge-1.20.1-47.4.23-universal.jar
 net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar
+com/electronwill/night-config/core/3.6.4/core-3.6.4.jar
 com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar
 com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
 com/google/guava/guava/31.1-jre/guava-31.1-jre.jar

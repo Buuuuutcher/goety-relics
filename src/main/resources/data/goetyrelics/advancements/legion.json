@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "goetyrelics:legion"
+    },
+    "title": {
+      "translate": "advancement.goetyrelics.legion.title"
+    },
+    "description": {
+      "translate": "advancement.goetyrelics.legion.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goetyrelics:legion"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "goetyrelics:root"
+}

@@ -61,7 +61,7 @@ expected = ("Manifest-Version: 1.0\r\n"
             f"Implementation-Title: {mod['modId']}\r\n"
             f"Implementation-Version: {mod['version']}\r\n"
             "MixinConfigs: goetyrelics.mixins.json\r\n\r\n").encode()
-if files[manifest].replace(b"\r\n", b"\n") != expected.replace(b"\r\n", b"\n"):
+if files[manifest].replace(b"${version}", mod["version"].encode()).replace(b"\r\n", b"\n") != expected.replace(b"\r\n", b"\n"):
     raise ValueError("Invalid JAR manifest, version or mixin config")
 files[manifest] = expected
 assert files[mod["logoFile"]][:8] == b"\x89PNG\r\n\x1a\n"

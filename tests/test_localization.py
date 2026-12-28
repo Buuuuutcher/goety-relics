@@ -16,10 +16,13 @@ class LocalizationTest(unittest.TestCase):
         self.assertEqual(zh.keys(), en.keys())
         for key, value in en.items():
             self.assertNotRegex(value, r"[\u3400-\u9fff]", key)
+            self.assertNotIn("§", value + zh[key], key)
             self.assertTrue(value.strip(), key)
             self.assertEqual(zh[key].count("%s"), value.count("%s"), key)
         for file in JAVA.rglob("*.java"):
             code = file.read_text(encoding="utf8")
+            if file.name == "Rules.java":
+                code = re.sub(r'\.comment\(.*?\)(?=\.push|\.define)', '', code)
             self.assertNotRegex(code, r'"[^"\n]*[\u3400-\u9fff][^"\n]*"', str(file))
             for key in re.findall(r'"((?:message|tip)\.goetyrelics\.[\w.]+)"', code):
                 if not key.endswith("."):

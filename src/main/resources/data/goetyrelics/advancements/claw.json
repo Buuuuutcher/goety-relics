@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "item": "goetyrelics:claw"
+    },
+    "title": {
+      "translate": "advancement.goetyrelics.claw.title"
+    },
+    "description": {
+      "translate": "advancement.goetyrelics.claw.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "goetyrelics:claw"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "goetyrelics:root"
+}

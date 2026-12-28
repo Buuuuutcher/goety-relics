@@ -12,9 +12,20 @@ Goety Relics is a Minecraft Forge add-on for Goety and Curios. Fuse relics at th
 
 [更新日志](CHANGELOG.md) · [构建与测试](CONTRIBUTING.md) · [穿戴预览](artwork/遗饰穿戴.png) · [版权声明](LICENSE)
 
+## 全局配置 · Configuration
+
+首次启动后编辑实例目录下的 `config/goetyrelics-common.toml`。同一实例的所有世界共用此文件。单人游戏重启客户端，多人游戏重启服务端后重新连接。联机时以服务端为准，登录同步只改内存。有效设置会保留，缺失项和无效值由 Forge 补全或纠正。
+
+- `relics` 控制 30 件遗饰。关闭前置也停用依赖它的融合遗饰。物品与配方保留，万象法典仍可取出聚晶。
+- `balance` 控制额外伤害、治疗、技能冷却和军团意志属性，默认均为 1.0。
+- `targets` 限制本模组直接结算的额外攻击对玩家或其他玩家仆从生效。原版伤害和其他模组自行结算的效果仍遵循各自规则。
+- `feedback` 可分别关闭提示音和粒子。
+
+Edit `config/goetyrelics-common.toml` after first launch and restart the game or server. All worlds in an instance share these settings. Server rules apply while connected and leave local settings intact. Disabling a relic also disables dependent upgrades. The four multipliers default to 1.0.
+
 ## 安装与游玩
 
-1. 安装 Goety 2.5.61.1 或更新的兼容版本、Curios API 5.x 和各自的前置。当前开发环境使用 Forge 47.4.23、Goety 2.5.62.2 和 Curios 5.14.1。
+1. 安装 Goety 2.5.61.1 至 3.0.0 之前的兼容版本、Curios API 5.x 和各自的前置。当前开发环境使用 Forge 47.4.23、Goety 2.5.62.2 和 Curios 5.14.1。
 2. 将构建好的诡厄遗饰 JAR 放入实例的 `mods` 目录，同一模组只保留一份。多人游戏请在客户端与服务端安装相同的版本和联动组合。
 3. 在黑暗之书里查阅仪式配方，或在创造模式的「诡厄遗饰」标签页浏览可用饰品。
 

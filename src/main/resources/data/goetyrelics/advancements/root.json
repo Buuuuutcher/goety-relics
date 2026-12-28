@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "goetyrelics:ghost_ring"
+    },
+    "title": {
+      "translate": "advancement.goetyrelics.root.title"
+    },
+    "description": {
+      "translate": "advancement.goetyrelics.root.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "show_toast": true,
+    "hidden": false,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "obtain": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "goetyrelics:advancement_root"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -39,15 +39,16 @@ public final class Pursuit extends GoetyRelics.Relic {
   return FusionStyle.rarity(this,harvest?Rarity.EPIC:key.equals("claw")?Rarity.RARE:Rarity.UNCOMMON);
  }
  @Override public Multimap<Attribute,AttributeModifier> getAttributeModifiers(SlotContext slot,UUID id,ItemStack stack){
+  if(!Rules.enabled(key))return ImmutableMultimap.of();
   double reach=harvest?2:key.equals("claw")?1.5:.75;
   return ImmutableMultimap.of(ForgeMod.ENTITY_REACH.get(),new AttributeModifier(REACH,"Ghost reach",reach,AttributeModifier.Operation.ADDITION));
  }
  @Override public void m_7373_(ItemStack s,Level l,List<Component> text,TooltipFlag f){
   if(key.equals("eclipse"))FusionStyle.source("goetyrelics:veil",s,l,text,f);
   if(harvest)FusionStyle.source("goetyrelics:bell",s,l,text,f);
-  if(harvest||key.equals("claw"))text.add(Component.m_237115_("info.goetyrelics."+(harvest?"grasp":"claw")));
-  if(harvest||key.equals("claw"))text.add(Component.m_237115_("info.goetyrelics.frames"));
-  if(harvest)text.add(Component.m_237115_("info.goetyrelics.harvest"));
+  if(harvest||key.equals("claw"))text.add(Tips.text("info.goetyrelics."+(harvest?"grasp":"claw")));
+  if(harvest||key.equals("claw"))text.add(Tips.text("info.goetyrelics.frames"));
+  if(harvest)text.add(Tips.text("info.goetyrelics.harvest"));
  }
  static void register(IEventBus bus){
   PursuitHand.register(bus);
@@ -84,7 +85,7 @@ public final class Pursuit extends GoetyRelics.Relic {
     &&p.canReach(victim,0);
  }
  public static int reward(Player p,LivingEntity victim,DamageSource s,int souls){
-  if(souls<=0||!(victim instanceof Enemy)||!(melee(p,victim,s)||(ghost(s)&&s.m_7639_()==p)))return souls;
+  if(!Rules.allows(p,victim)||souls<=0||!(victim instanceof Enemy)||!(melee(p,victim,s)||(ghost(s)&&s.m_7639_()==p)))return souls;
   if(!Seven.has(p,"grasp")&&!Seven.has(p,"eclipse"))return souls;
   return (int)Math.min(Integer.MAX_VALUE,(3L*souls+1)/2);
  }
@@ -100,10 +101,11 @@ public final class Pursuit extends GoetyRelics.Relic {
   var item=(Pursuit)GoetyRelics.items.get(key);
   if(!chain(p).hit(p.f_19797_,t.m_19879_(),item.harvest?3:4,e.getAmount()>=t.m_21223_()))return;
   // Damage here already includes armor mitigation. Do not apply armor twice.
-  PursuitHand.launch(p,t,key,e.getAmount()*(item.harvest?.75f:.5f));
+  float damage=Rules.damage(e.getAmount()*(item.harvest?.75f:.5f));
+  if(damage>0)PursuitHand.launch(p,t,key,damage);
  }
  static void strike(PursuitHand hand,ServerPlayer p,LivingEntity t,float damage){
   var type=p.m_9236_().m_9598_().m_175515_(Registries.f_268580_).m_246971_(TYPE);
-  t.m_6469_(new DamageSource(type,hand,p),damage);
+  if(t.m_6469_(new DamageSource(type,hand,p),damage))Feedback.HAND.trigger(p,t);
  }
 }

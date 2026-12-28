@@ -14,7 +14,7 @@ final class Hybrid {
  private static final ResourceLocation AWAKEN=new ResourceLocation("goetyawaken","summon_potency");
  private static final boolean awakened=net.minecraftforge.fml.ModList.get().isLoaded("goetyawaken");
  static int tiers(int count){return (count+1)/2;}
- static float multiplier(int count){return 1+.10f*count;}
+ static float multiplier(int count){return 1+Rules.damage(.10f*count);}
  private static void set(ServerPlayer p,Attribute attribute,UUID id,int amount){
   if(attribute==null)return;
   var instance=p.m_21051_(attribute);

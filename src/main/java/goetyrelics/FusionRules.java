@@ -74,5 +74,18 @@ final class FusionRules {
     static List<String> parts(String key) { return PARTS.getOrDefault(key, List.of()); }
     static Set<String> conflicts(String id) { return CONFLICTS.getOrDefault(id, Set.of()); }
     static Set<String> providers(String id) { return PROVIDERS.getOrDefault(id, Set.of()); }
+    static Set<String> disabledWithFusions(Set<String> disabled) {
+        if (disabled.isEmpty()) return Set.of();
+        Set<String> result = new HashSet<>(disabled);
+        for (String key : PARTS.keySet()) {
+            Set<String> parts = new HashSet<>();
+            collect(key, parts);
+            for (String off : disabled) {
+                if (parts.contains(PREFIX + off)) result.add(key);
+            }
+        }
+        return Set.copyOf(result);
+    }
+
     private FusionRules() {}
 }
