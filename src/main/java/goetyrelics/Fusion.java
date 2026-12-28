@@ -52,9 +52,9 @@ public final class Fusion extends Seven {
   for(int i=first;i<count;i++)lines.add(Component.m_237115_("tip.goetyrelics."+k+"."+i));
   if(k.equals("balance")&&net.minecraftforge.fml.ModList.get().isLoaded("goetyawaken"))lines.add(Component.m_237115_("tip.goetyrelics.balance.summon"));
   var data=stack.m_41783_()==null?new net.minecraft.nbt.CompoundTag():stack.m_41783_();
-  if(k.equals("avarice"))lines.add(Component.m_237113_("§6装备过滤 "+(data.m_128471_("KeepGear")?"关闭":"开启")));
-  if(k.equals("supper"))lines.add(Component.m_237113_("§6腐肉 "+data.m_128451_("Flesh")+" / 1024"));
-  if(k.equals("requiem"))lines.add(Component.m_237113_("§6生命储备 "+String.format(Locale.ROOT,"%.1f",data.m_128457_("Reserve"))+" / 40"));
+  if(k.equals("avarice"))lines.add(Component.m_237115_(data.m_128471_("KeepGear")?"tip.goetyrelics.filter.off":"tip.goetyrelics.filter.on"));
+  if(k.equals("supper"))lines.add(Component.m_237110_("tip.goetyrelics.flesh",data.m_128451_("Flesh")));
+  if(k.equals("requiem"))lines.add(Component.m_237110_("tip.goetyrelics.reserve",String.format(Locale.ROOT,"%.1f",data.m_128457_("Reserve"))));
  }
  @Override public void m_7373_(ItemStack stack,Level level,List<Component> lines,TooltipFlag flag){
   if(k.equals("prison")||k.equals("wings")||k.equals("avarice"))FusionStyle.parts(k,stack,level,lines,flag);
@@ -68,7 +68,7 @@ public final class Fusion extends Seven {
   if(!k.equals("avarice")||!p.m_6144_())return super.m_7203_(l,p,h);
   if(!l.m_5776_()){
    var tag=item.m_41784_();boolean keep=!tag.m_128471_("KeepGear");tag.m_128379_("KeepGear",keep);
-   p.m_5661_(Component.m_237113_(keep?"保留装备":"过滤装备，转化灵魂能量"),true);
+   p.m_5661_(Component.m_237115_(keep?"message.goetyrelics.keep":"message.goetyrelics.convert"),true);
   }
   return InteractionResultHolder.m_19092_(item,l.m_5776_());
  }

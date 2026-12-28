@@ -21,14 +21,14 @@ import top.theillusivec4.curios.api.SlotContext;
 
 public final class Mandate extends Seven {
  Mandate(){super("mandate",
-  "§6君王特权 §7· §b64 格内的直属仆从替你吸引仇恨。",
-  "§6护驾 §7· §b仆从共同分担你所受伤害的 40%。",
-  "§6军团意志 §7· §b仆从生命上限 +20%，攻击伤害 +15%，",
-  "移动速度 +15%，击退抗性 +30%。",
-  "§6凯旋 §7· §b仆从击杀敌怪时自身回复 3 点生命，",
-  "你回复 1 点生命，各自冷却 1 秒。",
-  "§6王之号令 §7· §b命中目标后，随行仆从集火最后命中的目标 10 秒。",
-  "§c王命所指 §7· §b命中标记持续 10 秒，所有仆从对其伤害 +10%。");}
+  "tip.goetyrelics.mandate.0",
+  "tip.goetyrelics.mandate.1",
+  "tip.goetyrelics.mandate.2",
+  "tip.goetyrelics.mandate.3",
+  "tip.goetyrelics.mandate.4",
+  "tip.goetyrelics.mandate.5",
+  "tip.goetyrelics.mandate.6",
+  "tip.goetyrelics.mandate.7");}
  private static final DeferredRegister<MobEffect> EFFECTS=DeferredRegister.create(ForgeRegistries.MOB_EFFECTS,"goetyrelics");
  static final RegistryObject<MobEffect> WILL=EFFECTS.register("legion_will",()->new Seal(true));
  static final RegistryObject<MobEffect> MARK=EFFECTS.register("royal_decree",()->new Seal(false));

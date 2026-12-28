@@ -24,22 +24,22 @@ public class GoetyRelics {
  static final Map<String,Item> items=new LinkedHashMap<>();
  private static java.util.function.Supplier<Item> factory(String key){
   return ()->items.computeIfAbsent(key,name->switch(name){
-   case "fault"->new Relic("地卜施法时间减半。原力可使目标窒息，射岩牵引加快。");
-   case "caldera"->new Relic("地卜施法时间减半，原力窒息目标，射岩牵引加快。","强化自己与仆从的尖牙法术。");
+   case "fault"->new Relic("tip.goetyrelics.fault.0");
+   case "caldera"->new Relic("tip.goetyrelics.caldera.0","tip.goetyrelics.caldera.1");
    case "muster","legion"->new Relic();
-   case "barrage"->new Relic("潜行施放箭雨或暴雪，弹射物从身前发出。","发射箭矢时有 25% 概率射出爆裂箭。");
-   case "watch"->new Relic("灾厄猎杀来临时发出警报，威慑苦力怕和幻翼。");
-   case "skip"->new RippleShoes("在流体表面奔跑，提升跳跃，撞击时反弹并减伤。","法术弹射 +3，史莱姆仆从跳得更高并免疫摔落伤害。");
+   case "barrage"->new Relic("tip.goetyrelics.barrage.0","tip.goetyrelics.barrage.1");
+   case "watch"->new Relic("tip.goetyrelics.watch.0");
+   case "skip"->new RippleShoes("tip.goetyrelics.skip.0","tip.goetyrelics.skip.1");
    case "veil","bell"->new Glove();
    case "ghost_ring","claw","grasp","eclipse"->new Pursuit(name);
 
-   case "drum"->new Seven(name,"24 格内随行仆从集火最后命中的目标 5 秒。","直属仆从对标记目标伤害 +15%，持续 5 秒。");
-   case "pact"->new Seven(name,"濒死时献祭 12 格内一名由聚晶召唤的未命名仆从，仪式仆从除外。","恢复至 30% 生命，冷却 120 秒。");
-   case "flute"->new Seven(name,"主手空置，潜行仰望 1 秒，召回 32 格内的随行仆从。","清除当前攻击目标，冷却 20 秒。");
-   case "prism"->new Seven(name,"8 秒内切换施法学派，每层法术强效 +1、法术伤害 +10%。","最多 3 层，持续 8 秒。","无学派法术按不同法术区分。重复同学派只刷新切换窗口。","增伤适用于自身的法术、魔法与元素伤害。");
-   case "ember"->new Seven(name,"火系攻击点燃 5 秒，霜冻命中燃烧目标时引爆蒸汽。","对目标和 3 格内敌人额外造成触发伤害的 25%，冷却 2 秒。");
-   case "heart"->new Seven(name,"食用饱食度 ≥8 的不同料理，丰饶至多 4 层。","普通料理持续 5 分钟，诡厄乐事料理持续 10 分钟。","每层每 5 秒恢复 0.5 生命，灵魂能量获取 +5%。");
-   case "reins"->new Seven(name,"骑乘任意生物时，坐骑获得速度 I、抗性提升 I。","坐骑受伤时每 5 秒消耗 1 点灵魂能量，为其恢复 2 点生命。");
+   case "drum"->new Seven(name,"tip.goetyrelics.drum.0","tip.goetyrelics.drum.1");
+   case "pact"->new Seven(name,"tip.goetyrelics.pact.0","tip.goetyrelics.pact.1");
+   case "flute"->new Seven(name,"tip.goetyrelics.flute.0","tip.goetyrelics.flute.1");
+   case "prism"->new Seven(name,"tip.goetyrelics.prism.0","tip.goetyrelics.prism.1","tip.goetyrelics.prism.2","tip.goetyrelics.prism.3");
+   case "ember"->new Seven(name,"tip.goetyrelics.ember.0","tip.goetyrelics.ember.1");
+   case "heart"->new Seven(name,"tip.goetyrelics.heart.0","tip.goetyrelics.heart.1","tip.goetyrelics.heart.2");
+   case "reins"->new Seven(name,"tip.goetyrelics.reins.0","tip.goetyrelics.reins.1");
    case "mandate"->new Mandate();
    default->Fusion.create(name);
   });
