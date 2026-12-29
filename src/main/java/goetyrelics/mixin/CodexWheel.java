@@ -2,7 +2,7 @@ package goetyrelics.mixin;
 
 import com.Polarice3.Goety.client.gui.screen.inventory.FocusRadialMenuScreen;
 import com.Polarice3.Goety.client.gui.radial.GenericRadialMenu;
-import com.Polarice3.Goety.utils.FocusReservation;
+import com.Polarice3.Goety.utils.WandUtil;
 import com.Polarice3.Goety.utils.FocusReservation.*;
 import com.Polarice3.Goety.utils.TotemFinder;
 import goetyrelics.Codex;
@@ -30,12 +30,24 @@ abstract class CodexWheel extends Screen {
   return !book.m_41619_()&&TotemFinder.findBag(p)==book?book:ItemStack.f_41583_;
  }
 
- // Only filter the display list. Native slot indices, locks and reservations stay intact.
- @Redirect(method="m_88315_",at=@At(value="INVOKE",target="Lcom/Polarice3/Goety/utils/FocusReservation;collectFocuses(Lnet/minecraft/world/entity/player/Player;)Ljava/util/List;"),require=1)
- private List<FocusSlot> goetyrelics$filter(Player p){
-  var all=FocusReservation.collectFocuses(p);
+ // Awaken owns collectFocuses. Consume the resulting list without collecting it again.
+ @Redirect(method="m_88315_",at=@At(value="INVOKE",target="Ljava/util/List;iterator()Ljava/util/Iterator;",ordinal=0),require=1)
+ private Iterator<FocusSlot> goetyrelics$choices(List<FocusSlot> all){
+  Player p=Minecraft.m_91087_().f_91074_;
+  return goetyrelics$filter(p,all).iterator();
+ }
+
+ @Unique private List<FocusSlot> goetyrelics$filter(Player p,List<FocusSlot> all){
   var book=goetyrelics$book(p);
   if(book.m_41619_()){goetyrelics$tab=-1;return all;}
+  // Tome slots also use Source.BAG but belong to the wand, not the Codex.
+  // Match subclasses without linking the optional add-on.
+  for(Class<?> type=WandUtil.findWand(p).m_41720_().getClass();type!=null;type=type.getSuperclass()){
+   if(type.getName().equals("com.k1sak1.goetyawaken.common.items.magic.LichTome")){
+    goetyrelics$tab=-1;
+    return all;
+   }
+  }
   var tag=book.m_41783_();
   boolean initial=goetyrelics$tab<0;
   if(initial)goetyrelics$tab=tag==null||tag.m_128471_("WheelAll")?0:1+Math.floorMod(tag.m_128451_("Group"),3);
