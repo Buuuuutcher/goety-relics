@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+### Goety Relics 2.8.2
+
+- Original code, artwork and documentation are now available under the MIT License. The JAR includes the license in META-INF/LICENSE. No gameplay changes.
+- 原创代码、美术资源和文档改用 MIT 许可证。模组文件内附许可全文，位于 META-INF/LICENSE。玩法不变。
+
 ### Goety Relics 2.8.1
 
 **English**
