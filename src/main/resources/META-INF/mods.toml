@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="goetyrelics"
-version="2.8.0"
+version="2.8.1"
 displayName="Goety Relics"
 logoFile="assets/goetyrelics/logo.png"
 logoBlur=false

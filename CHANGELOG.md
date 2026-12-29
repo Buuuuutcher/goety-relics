@@ -4,6 +4,16 @@
 
 ## [Unreleased]
 
+### Goety Relics 2.8.1
+
+**English**
+
+- Fixed a startup crash with Goety Awaken 26.12.1. Codex filters now leave Awaken’s tome menus unchanged.
+
+**中文**
+
+- 修复与诡厄巫法：觉醒 26.12.1 同装时的启动崩溃。遗饰的轮盘分组不再影响觉醒魔典的法术列表。
+
 ### Goety Relics 2.8.0
 
 Changes since CurseForge 2.7.0
