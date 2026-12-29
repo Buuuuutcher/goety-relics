@@ -54,6 +54,9 @@ if not args.resources_only:
 resources = src / "resources"
 files = {f.relative_to(resources).as_posix(): f.read_bytes() for f in resources.rglob("*") if f.is_file()}
 meta = tomllib.loads(files["META-INF/mods.toml"].decode())
+assert meta["license"] == "MIT"
+files["META-INF/LICENSE"] = (root / "LICENSE").read_bytes()
+assert files["META-INF/LICENSE"].startswith(b"MIT License")
 mod = meta["mods"][0]
 assert mod["modId"] == "goetyrelics"
 manifest = "META-INF/MANIFEST.MF"
