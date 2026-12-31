@@ -4,6 +4,24 @@
 
 ## [Unreleased]
 
+### Goety Relics 2.9.0
+
+**English**
+
+- Added the Astral Diadem and Astral Mantle. Both are available with Goety and Curios alone, bringing the total to 21 base relics and 32 with all supported add-ons.
+- The diadem halves spell casting time and lets servants persist indefinitely. The mantle halves soul costs for Geomancy, Wild, Frost, Wind, Storm, Nether, Abyss and Void spells. Wear both pieces to empower compatible focuses with Unholy magic.
+- Each Dark Altar ritual requires Pure Unholy Blood, a Monstrous Core, a Soul Ruby and ten accessories. See the Black Book for the full recipes.
+- The diadem has an orbiting halo. The mantle features a flowing cape and animated highlights. Each piece has its own configuration switch.
+- Multiplayer servers and clients must update together.
+
+**中文**
+
+- 新增万法星冕和万法星袍，只需诡厄巫法和 Curios 即可制作。基础遗饰增至 21 件，安装全部支持的附属后共 32 件。
+- 星冕使所有法术施法时间减半，仆从永续存在。星袍使地卜、荒野、霜冻、烈风、风暴、下界、深渊、虚空法术灵魂消耗减半。穿齐两件后，特定聚晶自动获得不洁强化。
+- 两件遗饰均以至纯之血为仪式核心，各需巨兽核心、灵魂红宝石和十件饰品。完整配方可在黑暗之书中查看。
+- 星冕带有旋转星环，星袍配有随动作飘动的披风和流光纹饰。两件遗饰可在配置中单独开关。
+- 联机时请同时更新客户端和服务端。
+
 ### Goety Relics 2.8.2
 
 - Original code, artwork and documentation are now available under the MIT License. The JAR includes the license in META-INF/LICENSE. No gameplay changes.

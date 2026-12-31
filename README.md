@@ -4,7 +4,7 @@
 
 # 诡厄遗饰 · Goety Relics
 
-在黑暗祭坛融合饰品，强化法术、指挥仆从，或让幽魂之手追击近战目标。基础模组提供 **19 件**饰品，安装全部兼容附属后共 **30 件**。
+在黑暗祭坛融合饰品，强化法术、指挥仆从，或让幽魂之手追击近战目标。基础模组提供 **21 件**饰品，安装全部兼容附属后共 **32 件**。
 
 Goety Relics is a Minecraft Forge add-on for Goety and Curios. Fuse relics at the Dark Altar and explore their rituals in the Black Book. In-game text is available in Simplified Chinese and English.
 
@@ -22,7 +22,7 @@ Original code, artwork and documentation are licensed under the [MIT License](LI
 
 首次启动后编辑实例目录下的 `config/goetyrelics-common.toml`。同一实例的所有世界共用此文件。单人游戏重启客户端，多人游戏重启服务端后重新连接。联机时以服务端为准，登录同步只改内存。有效设置会保留，缺失项和无效值由 Forge 补全或纠正。
 
-- `relics` 控制 30 件遗饰。关闭前置也停用依赖它的融合遗饰。物品与配方保留，万象法典仍可取出聚晶。
+- `relics` 控制 32 件遗饰。关闭前置也停用依赖它的融合遗饰。物品与配方保留，万象法典仍可取出聚晶。
 - `balance` 控制额外伤害、治疗、技能冷却和军团意志属性，默认均为 1.0。
 - `targets` 限制本模组直接结算的额外攻击对玩家或其他玩家仆从生效。原版伤害和其他模组自行结算的效果仍遵循各自规则。
 - `feedback` 可分别关闭提示音和粒子。
@@ -37,7 +37,18 @@ Edit `config/goetyrelics-common.toml` after first launch and restart the game or
 
 想组建仆从军团，可以从锻造之戒出发，依次制作**点兵印戒 → 不归军旗 → 冥府敕令**。喜欢近战追击，可以先把幽魂指环升级成摄魂魔爪，再与镰锤疾握融合为冥府之握。
 
-![完整联动下的 30 件饰品图鉴](artwork/遗饰图鉴.png)
+![2.8 版的 30 件饰品图鉴](artwork/遗饰图鉴.png)
+
+## 万法星冕与万法星袍 / Astral Regalia
+
+两件均为终极遗饰，使用黑暗祭坛魔法仪式制作，基础消耗各 5000 点灵魂能量，耗时各 50 秒。中心均为至纯之血，外围各需要一个巨兽核心、一颗灵魂红宝石，以及下列十件饰品。
+
+- 万法星冕占头部栏。需要冰霜、烈风、风暴、荒野、下界、深渊、虚空七系王冠，以及无名王冠、不洁圣冠和紫水晶项链。
+- 万法星袍占身体栏。需要上述七系长袍，以及无名长袍、不洁长袍和占卜长袍。
+
+星冕上方悬浮星环，星袍带有随动作摆动的星纹披风。穿齐后，适用的聚晶自动获得不洁强化。星袍遇水不会引发侵蚀，星冕不会削弱非亡灵仆从。
+
+Each magic ritual costs 5,000 Soul Energy over 50 seconds. Place Pure Unholy Blood in the center. Surround it with a Monstrous Core, a Soul Ruby and ten pieces of gear from the seven elemental schools, Geomancy, Nameless and Unholy sets. The diadem displays a floating halo. Wear both pieces to automatically empower compatible focuses with Unholy magic.
 
 ## 可选联动
 

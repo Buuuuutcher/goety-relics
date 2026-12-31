@@ -1,5 +1,6 @@
 package goetyrelics;
 
+import com.Polarice3.Goety.config.ItemConfig;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import net.minecraft.ChatFormatting;
@@ -11,6 +12,9 @@ final class Tips {
  }
  static Component text(String key,Object... supplied){
   Object[] args=switch(key){
+   case "tip.goetyrelics.astral_robe.5" -> new Object[]{ItemConfig.FrostRobeResistance.get()+"%",ItemConfig.StormRobeResistance.get()+"%"};
+   case "tip.goetyrelics.astral_robe.8" -> new Object[]{ItemConfig.VoidRobeTeleportChance.get()+"%"};
+   case "tip.goetyrelics.astral_crown.2" -> new Object[]{ItemConfig.UnholyHatNetherResistance.get()+"%"};
    case "tip.goetyrelics.mirror.1" -> new Object[]{number(Rules.cd(120)/20d)};
    case "tip.goetyrelics.supper.2" -> new Object[]{number(Rules.heal(4f))};
    case "tip.goetyrelics.balance.2" -> new Object[]{number(Rules.damage(10f))+"%"};

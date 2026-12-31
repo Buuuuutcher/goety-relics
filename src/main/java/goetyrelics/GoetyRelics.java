@@ -36,6 +36,7 @@ public class GoetyRelics {
    case "drum"->new Seven(name,"tip.goetyrelics.drum.0","tip.goetyrelics.drum.1");
    case "pact"->new Seven(name,"tip.goetyrelics.pact.0","tip.goetyrelics.pact.1");
    case "flute"->new Seven(name,"tip.goetyrelics.flute.0","tip.goetyrelics.flute.1");
+   case "astral_crown","astral_robe"->new AstralRegalia(name);
    case "prism"->new Seven(name,"tip.goetyrelics.prism.0","tip.goetyrelics.prism.1","tip.goetyrelics.prism.2","tip.goetyrelics.prism.3");
    case "ember"->new Seven(name,"tip.goetyrelics.ember.0","tip.goetyrelics.ember.1");
    case "heart"->new Seven(name,"tip.goetyrelics.heart.0","tip.goetyrelics.heart.1","tip.goetyrelics.heart.2");
@@ -92,7 +93,7 @@ public class GoetyRelics {
     .m_257501_((params,out)->{
      for(String key:List.of(
        "muster","legion","drum","mandate","flute","pact","requiem","reins",
-       "prism","balance","ember","prison","fault","caldera","bane","barrage",
+       "astral_crown","astral_robe","prism","balance","ember","prison","fault","caldera","bane","barrage",
        "ghost_ring","claw","bell","grasp","veil","eclipse","avarice","codex","mirror","watch","heart","supper","skip","wings")){
       Item item=items.get(key);
       if(item!=null)out.m_246326_(item);

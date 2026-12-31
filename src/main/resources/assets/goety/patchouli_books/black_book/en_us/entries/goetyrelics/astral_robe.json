@@ -1,0 +1,24 @@
+{
+  "name": "Astral Mantle",
+  "icon": "goetyrelics:astral_robe",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Place Pure Unholy Blood at the center. Add seven elemental robes, the Nameless Cape, Unholy Robe, Geo Robe, a Monstrous Core and a Soul Ruby. Ordinary blood will not work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Halves soul costs for Geomancy, Wild, Frost, Wind, Storm, Nether, Abyss and Void spells. Servants can spend Soul Energy to heal. Empowers certain newly summoned servants. Fire Breath and Fireball can harm fire-immune targets. Grants immunity to fire and Burn Hex. Grants immunity to poison and acid venom. Grants immunity to Void Touched."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Resists freezing and allows walking on powder snow. Resists lightning damage. Spends Soul Energy to slow falls and prevent fall damage. Increases swimming speed. Improves breathing underwater and halves drowning damage. Grants a chance to teleport away from attacks. Wear both pieces to automatically empower compatible focuses with Unholy magic."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:astral_robe"
+    }
+  ]
+}

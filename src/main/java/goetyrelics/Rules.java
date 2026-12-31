@@ -52,6 +52,8 @@ public final class Rules {
   switches.put("ghost_ring",b.comment("启用幽魂指环的效果。").define("ghost_ring",true));
   switches.put("claw",b.comment("启用摄魂魔爪的效果。").define("claw",true));
   switches.put("grasp",b.comment("启用冥府之握的效果。").define("grasp",true));
+  switches.put("astral_crown",b.comment("启用万法星冕的效果。").define("astral_crown",true));
+  switches.put("astral_robe",b.comment("启用万法星袍的效果。").define("astral_robe",true));
   b.pop();
   b.comment("只调整本模组直接结算的效果，不改原版基础伤害、其他模组提供的效果或合成消耗。").push("balance");
   damage = b.comment("额外伤害倍率，包括追击、印记、共鸣及元素伤害。").defineInRange("bonusDamage",1.0,0.0,10.0);

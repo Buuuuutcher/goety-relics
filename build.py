@@ -24,7 +24,7 @@ compiler = [javac, "-J-Duser.language=en", "--release", "17", "-encoding", "UTF-
 if args.test_only:
     java = Path(javac).with_name("java.exe" if os.name == "nt" else "java")
     sources = [src / "java/goetyrelics" / (name + ".java")
-               for name in ("ArmyHealth", "FusionRules", "Mustering")]
+               for name in ("ArmyHealth", "FusionRules", "Mustering", "AstralDrape")]
     checks = sorted((root / "tests").glob("Check*.java"))
     assert checks
     with tempfile.TemporaryDirectory(prefix="GoetyRelics-tests-") as tmp:
@@ -99,7 +99,7 @@ recipes={Path(n).stem:read(n) for n in files if n.startswith("data/goetyrelics/r
 optional = dict.fromkeys("veil eclipse caldera barrage skip".split(),"goetyawaken")
 optional["heart"]="goetydelight"
 optional.update(requiem="goeticlegacy",balance="goeticlegacy",bane="goety_ladder",prison="goety_revelation",wings="goety_revelation")
-assert len(recipes)==30
+assert len(recipes)==32
 tab=(src/"java/goetyrelics/GoetyRelics.java").read_text("utf8").split("for(String key:List.of(",1)[1].split("))",1)[0]
 order=json.loads("["+tab+"]")
 assert set(order)==set(recipes) and len(order)==len(recipes)

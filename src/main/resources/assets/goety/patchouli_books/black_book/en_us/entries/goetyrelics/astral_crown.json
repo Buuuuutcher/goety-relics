@@ -1,0 +1,24 @@
+{
+  "name": "Astral Diadem",
+  "icon": "goetyrelics:astral_crown",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Place Pure Unholy Blood at the center. Add seven elemental crowns, the Nameless Crown, Unholy Hat, Amethyst Necklace, a Monstrous Core and a Soul Ruby. Ordinary blood will not work."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Servants persist indefinitely. Halves the casting time of all spells. Grants immunity to fire and Burn Hex. Reduces damage taken in the Nether. The diadem caps incoming damage per hit and keeps Endermen calm when you look at them."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "A golden halo floats above the diadem. Wear both pieces to automatically empower compatible focuses with Unholy magic."
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:astral_crown"
+    }
+  ]
+}

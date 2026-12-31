@@ -1,4 +1,22 @@
 {
+  "item.goetyrelics.astral_robe": "万法星袍",
+  "tip.goetyrelics.astral_robe.0": "地卜、荒野、霜冻、烈风、风暴、下界、深渊、虚空法术灵魂消耗减半",
+  "tip.goetyrelics.astral_robe.1": "仆从可消耗主人的灵魂能量治愈自身",
+  "tip.goetyrelics.astral_robe.2": "赋予部分新召唤的亡灵仆从特殊能力",
+  "tip.goetyrelics.astral_robe.3": "炎呼和火球可伤害免疫火焰的生物",
+  "tip.goetyrelics.astral_robe.4": "免疫火焰、灼烧魔印、中毒、酸液和虚空之蚀",
+  "tip.goetyrelics.astral_robe.5": "冰冻抗性提高%s，闪电法术抗性提高%s",
+  "tip.goetyrelics.astral_robe.6": "可在细雪上行走，消耗灵魂能量缓降并免疫摔落伤害",
+  "tip.goetyrelics.astral_robe.7": "提高游泳速度，改善水下呼吸，溺水伤害减半",
+  "tip.goetyrelics.astral_robe.8": "受到攻击时有%s的几率瞬移闪避",
+  "tip.goetyrelics.astral_robe.9": "猪灵对你保持中立",
+  "tip.goetyrelics.astral_robe.10": "与万法星冕搭配时，特定聚晶获得不洁强化",
+  "item.goetyrelics.astral_crown": "万法星冕",
+  "tip.goetyrelics.astral_crown.0": "所有法术施法时间减半",
+  "tip.goetyrelics.astral_crown.1": "仆从将永续存在",
+  "tip.goetyrelics.astral_crown.2": "免疫火焰与灼烧魔印，在下界受到的伤害降低%s",
+  "tip.goetyrelics.astral_crown.3": "直视末影人不会激怒它们，猪灵对你保持中立",
+  "tip.goetyrelics.astral_crown.4": "与万法星袍搭配时，特定聚晶获得不洁强化",
   "item.goetyrelics.veil": "影袭手套",
   "item.goetyrelics.bell": "镰锤疾握",
   "item.goetyrelics.eclipse": "蚀月万象手",
@@ -174,5 +192,5 @@
   "advancement.goetyrelics.legion.title": "亡者统帅",
   "advancement.goetyrelics.legion.description": "获得不归军旗。",
   "advancement.goetyrelics.ultimate.title": "至高遗物",
-  "advancement.goetyrelics.ultimate.description": "获得冥府敕令、蚀月万象手、两仪天衡、死亡圣典、万厄归一、极寒永狱或御风金翎。"
+  "advancement.goetyrelics.ultimate.description": "获得万法星冕、万法星袍、冥府敕令、蚀月万象手、两仪天衡、死亡圣典、万厄归一、极寒永狱或御风金翎。"
 }

@@ -1,0 +1,24 @@
+{
+  "name": "万法星冕",
+  "icon": "goetyrelics:astral_crown",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 10,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "至纯之血置于黑暗祭坛，外围放置七系王冠、无名王冠、不洁圣冠、紫水晶项链、巨兽核心和灵魂红宝石，各一件。普通不洁之血无法代替。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "仆从永续存在。减半所有法术施法时间。免疫火焰与灼烧魔印。在下界受到的伤害降低。星冕还可限制单次受到的伤害。直视末影人不会激怒它们。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "星冕上方悬浮着一轮金色星环。穿齐星冕与星袍后，适用的聚晶自动获得不洁强化。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:astral_crown"
+    }
+  ]
+}

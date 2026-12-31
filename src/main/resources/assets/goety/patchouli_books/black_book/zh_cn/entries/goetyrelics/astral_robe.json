@@ -1,0 +1,24 @@
+{
+  "name": "万法星袍",
+  "icon": "goetyrelics:astral_robe",
+  "category": "goety:goetyrelics/magic",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "以至纯之血为中心，外围放置七系长袍、无名长袍、不洁长袍、占卜长袍、巨兽核心和灵魂红宝石，各一件。普通不洁之血无法代替。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "地卜、荒野、霜冻、烈风、风暴、下界、深渊、虚空法术灵魂消耗减半。仆从可消耗灵魂能量自愈。强化部分新召唤的仆从。炎呼与火球可伤害免疫火焰的生物。免疫火焰与灼烧魔印。免疫中毒与酸液。免疫虚空之蚀。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "抵御冰冻并可踏雪而行。抵御雷电伤害。消耗灵魂能量缓降并免疫摔落伤害。提高游泳速度。改善水下呼吸并减半溺水伤害。有几率瞬移闪避攻击。穿齐星冕与星袍后，适用的聚晶自动获得不洁强化。"
+    },
+    {
+      "type": "goety:ritual",
+      "recipe": "goetyrelics:astral_robe"
+    }
+  ]
+}
