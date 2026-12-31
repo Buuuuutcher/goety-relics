@@ -1,31 +1,31 @@
 {
   "replace": false,
   "values": [
-    "goetyrelics:astral_robe",
-    "goetyrelics:astral_crown",
-    "goetyrelics:mandate",
+    "goetyrelics:astral_mantle",
+    "goetyrelics:astral_diadem",
+    "goetyrelics:underworld_mandate_lord_of_legions",
     {
-      "id": "goetyrelics:eclipse",
+      "id": "goetyrelics:eclipse_gauntlet_of_many_arts",
       "required": false
     },
     {
-      "id": "goetyrelics:balance",
+      "id": "goetyrelics:scales_of_yin_and_yang",
       "required": false
     },
     {
-      "id": "goetyrelics:requiem",
+      "id": "goetyrelics:scripture_of_death",
       "required": false
     },
     {
-      "id": "goetyrelics:bane",
+      "id": "goetyrelics:all_banes_as_one",
       "required": false
     },
     {
-      "id": "goetyrelics:prison",
+      "id": "goetyrelics:prison_of_eternal_frost",
       "required": false
     },
     {
-      "id": "goetyrelics:wings",
+      "id": "goetyrelics:windborne_plumes",
       "required": false
     }
   ]

@@ -2,7 +2,7 @@
   "type": "goety:ritual",
   "ritual_type": "goety:craft",
   "activation_item": {
-    "item": "goetyrelics:fault"
+    "item": "goetyrelics:faultline_pendant"
   },
   "craftType": "geoturgy",
   "soulCost": 35,
@@ -22,7 +22,7 @@
     }
   ],
   "result": {
-    "item": "goetyrelics:caldera"
+    "item": "goetyrelics:fanged_crown_of_the_rift"
   },
   "conditions": [
     {

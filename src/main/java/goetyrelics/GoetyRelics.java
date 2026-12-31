@@ -103,8 +103,9 @@ public class GoetyRelics {
   tabs.register(bus);
 
   MinecraftForge.EVENT_BUS.addListener(GoetyRelics::equip);
+  MinecraftForge.EVENT_BUS.addListener(GoetyRelics::remapItems);
   var registry=DeferredRegister.create(ForgeRegistries.ITEMS,"goetyrelics");
-  for(String k:Content.enabled())registry.register(k,factory(k));
+  for(String k:Content.enabled())registry.register(ItemIds.path(k),factory(k));
   registry.register(bus);
   Mandate.register(bus);
   RelicEffects.register(bus);
@@ -112,9 +113,19 @@ public class GoetyRelics {
  }
  static final class Glove extends Relic {}
 
+ private static void remapItems(MissingMappingsEvent event) {
+  for (var mapping : event.getMappings(ForgeRegistries.Keys.ITEMS, "goetyrelics")) {
+   // Only remap old paths whose optional dependencies are present.
+   Item target = items.get(mapping.getKey().m_135815_());
+   if (target != null) mapping.remap(target);
+  }
+ }
+
  private static boolean matchesProvider(ItemStack stack, Set<String> providers) {
   var id = ForgeRegistries.ITEMS.getKey(stack.m_41720_());
-  return id != null && Rules.enabled(id.m_135815_()) && id.m_135827_().equals("goetyrelics") && providers.contains(id.m_135815_());
+  if (id == null || !id.m_135827_().equals("goetyrelics")) return false;
+  String key = ItemIds.key(id.m_135815_());
+  return providers.contains(key) && Rules.enabled(key);
  }
 
  public static boolean supplies(net.minecraft.world.entity.LivingEntity wearer, Item requested) {

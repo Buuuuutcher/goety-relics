@@ -21,7 +21,7 @@ public class Wear implements ICurioRenderer{
  if(!(parent.m_7200_() instanceof HumanoidModel<?> m)||ctx.entity().m_20145_())return;
 
  Item item=s.m_41720_();
- String key=ForgeRegistries.ITEMS.getKey(item).m_135815_();
+ String key=ItemIds.key(ForgeRegistries.ITEMS.getKey(item).m_135815_());
  boolean feet=key.equals("skip"),glove=item instanceof GoetyRelics.Glove||(item instanceof Pursuit&&!key.equals("ghost_ring")),wings=key.equals("wings");
  boolean ring=key.equals("ghost_ring")||key.equals("muster")||key.equals("legion")||key.equals("avarice");
  boolean head=key.equals("mirror");

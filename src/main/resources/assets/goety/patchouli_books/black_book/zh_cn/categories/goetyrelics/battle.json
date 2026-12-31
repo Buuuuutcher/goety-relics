@@ -1,7 +1,7 @@
 {
   "name": "战斗遗饰",
   "description": "刀锋与蹄声，皆能听从灵魂的号令。",
-  "icon": "goetyrelics:bell",
+  "icon": "goetyrelics:scythe_and_hammer_gauntlet",
   "parent": "goety:goetyrelics",
   "sortnum": 1
 }

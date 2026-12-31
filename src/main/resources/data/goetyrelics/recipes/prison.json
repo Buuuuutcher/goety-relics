@@ -12,11 +12,11 @@
       "item": "goety:frost_crown"
     },
     {
-      "item": "goetyrelics:ember"
+      "item": "goetyrelics:frostfire_ember"
     }
   ],
   "result": {
-    "item": "goetyrelics:prison"
+    "item": "goetyrelics:prison_of_eternal_frost"
   },
   "conditions": [
     {

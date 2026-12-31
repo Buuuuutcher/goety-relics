@@ -2,14 +2,14 @@
   "type": "goety:ritual",
   "ritual_type": "goety:craft",
   "activation_item": {
-    "item": "goetyrelics:claw"
+    "item": "goetyrelics:soulstealers_claw"
   },
   "craftType": "forge",
   "soulCost": 75,
   "duration": 40,
   "ingredients": [
     {
-      "item": "goetyrelics:bell"
+      "item": "goetyrelics:scythe_and_hammer_gauntlet"
     },
     {
       "item": "goety:monstrous_core"
@@ -28,6 +28,6 @@
     }
   ],
   "result": {
-    "item": "goetyrelics:grasp"
+    "item": "goetyrelics:grasp_of_the_netherworld"
   }
 }

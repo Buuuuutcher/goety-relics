@@ -23,7 +23,7 @@ public final class Fusion extends Seven {
    default->new Fusion(k);
   };
  }
- public static Item lookup(String key){return ForgeRegistries.ITEMS.getValue(new ResourceLocation(key));}
+ public static Item lookup(String key){return ForgeRegistries.ITEMS.getValue(new ResourceLocation(ItemIds.itemId(key)));}
  public static String id(ItemStack s){return String.valueOf(ForgeRegistries.ITEMS.getKey(s.m_41720_()));}
  public static boolean isRequiem(ItemStack stack){
   return Rules.enabled("requiem")&&stack.m_41720_()==GoetyRelics.items.get("requiem");
@@ -35,10 +35,10 @@ public final class Fusion extends Seven {
  }
  public static boolean active(LivingEntity p,String k){return !worn(p,k).m_41619_();}
  static boolean deny(LivingEntity wearer, ItemStack incoming) {
-  var conflicts = FusionRules.conflicts(id(incoming));
+  var conflicts = FusionRules.conflicts(ItemIds.fusionId(id(incoming)));
   if (conflicts.isEmpty()) return false;
   return CuriosApi.getCuriosInventory(wearer)
-    .map(inv -> inv.isEquipped(other -> other != incoming && !Rules.blocked(other) && conflicts.contains(id(other))))
+    .map(inv -> inv.isEquipped(other -> other != incoming && !Rules.blocked(other) && conflicts.contains(ItemIds.fusionId(id(other)))))
     .orElse(false);
  }
  static void tip(String k,ItemStack stack,List<Component> lines){

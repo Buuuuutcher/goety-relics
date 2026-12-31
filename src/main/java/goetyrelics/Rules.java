@@ -126,7 +126,7 @@ public final class Rules {
  static boolean blocked(ItemStack stack){
   if(disabled.isEmpty())return false;
   var id=ForgeRegistries.ITEMS.getKey(stack.m_41720_());
-  return id!=null && id.m_135827_().equals("goetyrelics")&&!enabled(id.m_135815_());
+  return id!=null && id.m_135827_().equals("goetyrelics")&&!enabled(ItemIds.key(id.m_135815_()));
  }
  static boolean allows(Player source, LivingEntity target){
   return allows(source.m_20148_(),target);

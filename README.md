@@ -10,7 +10,7 @@ Goety Relics is a Minecraft Forge add-on for Goety and Curios. Fuse relics at th
 
 **Minecraft 1.20.1 · Forge 47.x · Java 17 · Mod ID `goetyrelics`**
 
-[更新日志](CHANGELOG.md) · [构建与测试](CONTRIBUTING.md) · [穿戴预览](artwork/遗饰穿戴.png) · [MIT 许可证](LICENSE)
+[更新日志](CHANGELOG.md) · [2.9.1 注册名对照 / Item IDs](ITEM_IDS.md) · [构建与测试](CONTRIBUTING.md) · [穿戴预览](artwork/遗饰穿戴.png) · [MIT 许可证](LICENSE)
 
 ## 开源许可 / License
 

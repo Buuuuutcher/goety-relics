@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### Goety Relics 2.9.1
+
+**升级警告：请先备份世界。** 32 件遗饰的物品注册名全部改为英文全名的小写下划线形式。Forge 会尝试映射旧 ID，但缺少对应附属、第三方存储未应用映射或降级时，旧存档中的物品可能消失。请同时更新客户端与服务端，并按[注册名对照表](https://github.com/Buuuuutcher/goety-relics/blob/main/ITEM_IDS.md)更新任务、脚本和数据包中的物品引用。仪式 ID 和配置键保持不变。
+
+**Upgrade warning: Back up your world first.** All 32 item IDs now use the English names in snake_case. Forge attempts to remap old IDs. Items may disappear from existing worlds if an add-on is missing, a storage mod ignores remapping, or you downgrade. Update clients and servers together. Use the [ID table](https://github.com/Buuuuutcher/goety-relics/blob/main/ITEM_IDS.md) to update quests, scripts and data packs. Ritual IDs and config keys are unchanged.
+
 ### Goety Relics 2.9.0
 
 **English**

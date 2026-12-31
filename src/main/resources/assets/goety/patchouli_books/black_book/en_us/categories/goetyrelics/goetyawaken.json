@@ -1,7 +1,7 @@
 {
   "name": "Goety Awaken",
   "description": "Fuse the relics of Goety Awaken at a Dark Altar.",
-  "icon": "goetyrelics:eclipse",
+  "icon": "goetyrelics:eclipse_gauntlet_of_many_arts",
   "parent": "goety:goetyrelics",
   "sortnum": 5,
   "flag": "mod:goetyawaken"

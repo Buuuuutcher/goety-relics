@@ -1,7 +1,7 @@
 {
   "name": "Battle",
   "description": "Let both blade and steed answer your call.",
-  "icon": "goetyrelics:bell",
+  "icon": "goetyrelics:scythe_and_hammer_gauntlet",
   "parent": "goety:goetyrelics",
   "sortnum": 1
 }

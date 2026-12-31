@@ -1,16 +1,16 @@
 {
   "replace": false,
   "values": [
-    "goetyrelics:fault",
+    "goetyrelics:faultline_pendant",
     {
-      "id": "goetyrelics:caldera",
+      "id": "goetyrelics:fanged_crown_of_the_rift",
       "required": false
     },
-    "goetyrelics:pact",
-    "goetyrelics:reins",
-    "goetyrelics:supper",
+    "goetyrelics:sacrificial_totem",
+    "goetyrelics:reins_of_the_spirit_rider",
+    "goetyrelics:carrion_pendant",
     {
-      "id": "goetyrelics:bane",
+      "id": "goetyrelics:all_banes_as_one",
       "required": false
     }
   ]

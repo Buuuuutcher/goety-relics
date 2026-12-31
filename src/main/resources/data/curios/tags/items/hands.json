@@ -2,15 +2,15 @@
   "replace": false,
   "values": [
     {
-      "id": "goetyrelics:veil",
+      "id": "goetyrelics:shadowstrike_gloves",
       "required": false
     },
-    "goetyrelics:bell",
+    "goetyrelics:scythe_and_hammer_gauntlet",
     {
-      "id": "goetyrelics:eclipse",
+      "id": "goetyrelics:eclipse_gauntlet_of_many_arts",
       "required": false
     },
-    "goetyrelics:claw",
-    "goetyrelics:grasp"
+    "goetyrelics:soulstealers_claw",
+    "goetyrelics:grasp_of_the_netherworld"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "Goety Delight",
   "description": "Nourish your soul with a feast.",
-  "icon": "goetyrelics:heart",
+  "icon": "goetyrelics:heart_of_gluttony",
   "parent": "goety:goetyrelics",
   "sortnum": 6,
   "flag": "mod:goetydelight"

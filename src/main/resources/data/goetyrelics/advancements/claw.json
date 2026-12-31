@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "item": "goetyrelics:claw"
+      "item": "goetyrelics:soulstealers_claw"
     },
     "title": {
       "translate": "advancement.goetyrelics.claw.title"
@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "goetyrelics:claw"
+              "goetyrelics:soulstealers_claw"
             ]
           }
         ]

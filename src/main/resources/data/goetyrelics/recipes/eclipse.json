@@ -2,14 +2,14 @@
   "type": "goety:ritual",
   "ritual_type": "goety:craft",
   "activation_item": {
-    "item": "goetyrelics:veil"
+    "item": "goetyrelics:shadowstrike_gloves"
   },
   "craftType": "forge",
   "soulCost": 90,
   "duration": 45,
   "ingredients": [
     {
-      "item": "goetyrelics:grasp"
+      "item": "goetyrelics:grasp_of_the_netherworld"
     },
     {
       "item": "goety:monstrous_core"
@@ -28,7 +28,7 @@
     }
   ],
   "result": {
-    "item": "goetyrelics:eclipse"
+    "item": "goetyrelics:eclipse_gauntlet_of_many_arts"
   },
   "conditions": [
     {

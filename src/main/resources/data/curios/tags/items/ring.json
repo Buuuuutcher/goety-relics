@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "goetyrelics:muster",
-    "goetyrelics:legion",
-    "goetyrelics:avarice",
-    "goetyrelics:ghost_ring"
+    "goetyrelics:signet_of_command",
+    "goetyrelics:standard_of_no_return",
+    "goetyrelics:ring_of_avarice",
+    "goetyrelics:phantom_ring"
   ]
 }

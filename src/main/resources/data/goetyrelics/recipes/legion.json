@@ -2,7 +2,7 @@
   "type": "goety:ritual",
   "ritual_type": "goety:craft",
   "activation_item": {
-    "item": "goetyrelics:muster"
+    "item": "goetyrelics:signet_of_command"
   },
   "craftType": "necroturgy",
   "soulCost": 35,
@@ -25,6 +25,6 @@
     }
   ],
   "result": {
-    "item": "goetyrelics:legion"
+    "item": "goetyrelics:standard_of_no_return"
   }
 }

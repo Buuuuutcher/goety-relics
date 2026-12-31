@@ -13,7 +13,7 @@ final class FusionStyle {
   if(cached==null){
    var registered=net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(item);
    if(registered==null)return own;
-   String key=registered.m_135815_();
+   String key=ItemIds.key(registered.m_135815_());
    if(FusionRules.parts(key).isEmpty())return own;
    cached=Rarity.COMMON;
    for(String id:FusionRules.parts(key)){
@@ -49,7 +49,7 @@ final class FusionStyle {
  static void parts(String key,ItemStack s,Level l,List<Component> lines,TooltipFlag f){
   for(var id:FusionRules.parts(key))source(id,s,l,lines,f);
  }
- static String key(ItemStack s){return net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.m_41720_()).m_135815_();}
+ static String key(ItemStack s){return ItemIds.key(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(s.m_41720_()).m_135815_());}
  static void armyTooltip(String k,List<Component> lines){
   lines.add(Tips.text("tip.goetyrelics.recruit.armor"));
   int rank="mandate".equals(k)?Mustering.MANDATE:"legion".equals(k)?Mustering.STANDARD:Mustering.SIGNET;

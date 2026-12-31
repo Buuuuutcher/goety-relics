@@ -1,54 +1,54 @@
 {
   "replace": false,
   "values": [
-    "goetyrelics:astral_robe",
-    "goetyrelics:astral_crown",
+    "goetyrelics:astral_mantle",
+    "goetyrelics:astral_diadem",
     {
-      "id": "goetyrelics:veil",
+      "id": "goetyrelics:shadowstrike_gloves",
       "required": false
     },
-    "goetyrelics:bell",
-    "goetyrelics:grasp",
+    "goetyrelics:scythe_and_hammer_gauntlet",
+    "goetyrelics:grasp_of_the_netherworld",
     {
-      "id": "goetyrelics:eclipse",
+      "id": "goetyrelics:eclipse_gauntlet_of_many_arts",
       "required": false
     },
-    "goetyrelics:fault",
+    "goetyrelics:faultline_pendant",
     {
-      "id": "goetyrelics:caldera",
+      "id": "goetyrelics:fanged_crown_of_the_rift",
       "required": false
     },
-    "goetyrelics:muster",
+    "goetyrelics:signet_of_command",
     {
-      "id": "goetyrelics:barrage",
+      "id": "goetyrelics:burst_arrow_charm",
       "required": false
     },
-    "goetyrelics:watch",
+    "goetyrelics:cats_eye_watch_bell",
     {
-      "id": "goetyrelics:skip",
+      "id": "goetyrelics:wave_walking_silk_slippers",
       "required": false
     },
-    "goetyrelics:mirror",
-    "goetyrelics:mandate",
-    "goetyrelics:avarice",
+    "goetyrelics:illusionists_monocle",
+    "goetyrelics:underworld_mandate_lord_of_legions",
+    "goetyrelics:ring_of_avarice",
     {
-      "id": "goetyrelics:requiem",
-      "required": false
-    },
-    {
-      "id": "goetyrelics:balance",
+      "id": "goetyrelics:scripture_of_death",
       "required": false
     },
     {
-      "id": "goetyrelics:bane",
+      "id": "goetyrelics:scales_of_yin_and_yang",
       "required": false
     },
     {
-      "id": "goetyrelics:prison",
+      "id": "goetyrelics:all_banes_as_one",
       "required": false
     },
     {
-      "id": "goetyrelics:wings",
+      "id": "goetyrelics:prison_of_eternal_frost",
+      "required": false
+    },
+    {
+      "id": "goetyrelics:windborne_plumes",
       "required": false
     }
   ]

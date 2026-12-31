@@ -28,7 +28,7 @@ class RegaliaTest(unittest.TestCase):
                 "goetyrelics/tags/items/advancement_" + v for v in ("root", "fusion", "ultimate")
             ]:
                 entries = json.loads((RES / f"data/{tag}.json").read_bytes())["values"]
-                self.assertEqual(entries.count("goetyrelics:" + key), 1)
+                self.assertEqual(entries.count(data["result"]["item"]), 1)
 
     def test_regalia_resources(self):
         assets = RES / "assets"
