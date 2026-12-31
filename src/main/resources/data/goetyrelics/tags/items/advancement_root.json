@@ -1,69 +1,69 @@
 {
   "replace": false,
   "values": [
-    "goetyrelics:astral_robe",
-    "goetyrelics:astral_crown",
-    "goetyrelics:avarice",
+    "goetyrelics:astral_mantle",
+    "goetyrelics:astral_diadem",
+    "goetyrelics:ring_of_avarice",
     {
-      "id": "goetyrelics:balance",
+      "id": "goetyrelics:scales_of_yin_and_yang",
       "required": false
     },
     {
-      "id": "goetyrelics:bane",
+      "id": "goetyrelics:all_banes_as_one",
       "required": false
     },
     {
-      "id": "goetyrelics:barrage",
+      "id": "goetyrelics:burst_arrow_charm",
       "required": false
     },
-    "goetyrelics:bell",
+    "goetyrelics:scythe_and_hammer_gauntlet",
     {
-      "id": "goetyrelics:caldera",
+      "id": "goetyrelics:fanged_crown_of_the_rift",
       "required": false
     },
-    "goetyrelics:claw",
-    "goetyrelics:codex",
-    "goetyrelics:drum",
+    "goetyrelics:soulstealers_claw",
+    "goetyrelics:codex_of_myriad_spells",
+    "goetyrelics:war_drum_of_the_legion",
     {
-      "id": "goetyrelics:eclipse",
+      "id": "goetyrelics:eclipse_gauntlet_of_many_arts",
       "required": false
     },
-    "goetyrelics:ember",
-    "goetyrelics:fault",
-    "goetyrelics:flute",
-    "goetyrelics:ghost_ring",
-    "goetyrelics:grasp",
+    "goetyrelics:frostfire_ember",
+    "goetyrelics:faultline_pendant",
+    "goetyrelics:soulcallers_bone_flute",
+    "goetyrelics:phantom_ring",
+    "goetyrelics:grasp_of_the_netherworld",
     {
-      "id": "goetyrelics:heart",
+      "id": "goetyrelics:heart_of_gluttony",
       "required": false
     },
-    "goetyrelics:legion",
-    "goetyrelics:mandate",
-    "goetyrelics:mirror",
-    "goetyrelics:muster",
-    "goetyrelics:pact",
-    "goetyrelics:prism",
+    "goetyrelics:standard_of_no_return",
+    "goetyrelics:underworld_mandate_lord_of_legions",
+    "goetyrelics:illusionists_monocle",
+    "goetyrelics:signet_of_command",
+    "goetyrelics:sacrificial_totem",
+    "goetyrelics:prism_of_all_magic",
     {
-      "id": "goetyrelics:prison",
+      "id": "goetyrelics:prison_of_eternal_frost",
       "required": false
     },
-    "goetyrelics:reins",
+    "goetyrelics:reins_of_the_spirit_rider",
     {
-      "id": "goetyrelics:requiem",
+      "id": "goetyrelics:scripture_of_death",
       "required": false
     },
     {
-      "id": "goetyrelics:skip",
+      "id": "goetyrelics:wave_walking_silk_slippers",
       "required": false
     },
-    "goetyrelics:supper",
+    "goetyrelics:carrion_pendant",
     {
-      "id": "goetyrelics:veil",
+      "id": "goetyrelics:shadowstrike_gloves",
       "required": false
     },
-    "goetyrelics:watch",
+    "goetyrelics:cats_eye_watch_bell",
     {
-      "id": "goetyrelics:wings",
+      "id": "goetyrelics:windborne_plumes",
       "required": false
     }
   ]

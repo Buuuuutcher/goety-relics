@@ -1,7 +1,7 @@
 {
   "name": "死灵遗饰",
   "description": "用战鼓指挥仆从，用骨笛召回军团。",
-  "icon": "goetyrelics:drum",
+  "icon": "goetyrelics:war_drum_of_the_legion",
   "parent": "goety:goetyrelics",
   "sortnum": 3
 }

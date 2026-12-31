@@ -1,7 +1,7 @@
 {
   "name": "Masterworks",
   "description": "Bind the power of a legion to a single seal.",
-  "icon": "goetyrelics:mandate",
+  "icon": "goetyrelics:underworld_mandate_lord_of_legions",
   "parent": "goety:goetyrelics",
   "sortnum": 4
 }

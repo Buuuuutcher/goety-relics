@@ -1,7 +1,7 @@
 {
   "name": "法术遗饰",
   "description": "不同学派的法术可以彼此呼应。",
-  "icon": "goetyrelics:prism",
+  "icon": "goetyrelics:prism_of_all_magic",
   "parent": "goety:goetyrelics",
   "sortnum": 2
 }

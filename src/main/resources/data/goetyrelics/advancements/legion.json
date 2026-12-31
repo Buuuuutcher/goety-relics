@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "item": "goetyrelics:legion"
+      "item": "goetyrelics:standard_of_no_return"
     },
     "title": {
       "translate": "advancement.goetyrelics.legion.title"
@@ -21,7 +21,7 @@
         "items": [
           {
             "items": [
-              "goetyrelics:legion"
+              "goetyrelics:standard_of_no_return"
             ]
           }
         ]

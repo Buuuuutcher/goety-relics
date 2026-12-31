@@ -1,7 +1,7 @@
 {
   "name": "Goety Revelation",
   "description": "Bind the arts of other grimoires into relics.",
-  "icon": "goetyrelics:prison",
+  "icon": "goetyrelics:prison_of_eternal_frost",
   "parent": "goety:goetyrelics",
   "sortnum": 14,
   "flag": "mod:goety_revelation"

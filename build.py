@@ -24,7 +24,7 @@ compiler = [javac, "-J-Duser.language=en", "--release", "17", "-encoding", "UTF-
 if args.test_only:
     java = Path(javac).with_name("java.exe" if os.name == "nt" else "java")
     sources = [src / "java/goetyrelics" / (name + ".java")
-               for name in ("ArmyHealth", "FusionRules", "Mustering", "AstralDrape")]
+               for name in ("ArmyHealth", "FusionRules", "Mustering", "AstralDrape", "ItemIds")]
     checks = sorted((root / "tests").glob("Check*.java"))
     assert checks
     with tempfile.TemporaryDirectory(prefix="GoetyRelics-tests-") as tmp:
@@ -99,7 +99,9 @@ recipes={Path(n).stem:read(n) for n in files if n.startswith("data/goetyrelics/r
 optional = dict.fromkeys("veil eclipse caldera barrage skip".split(),"goetyawaken")
 optional["heart"]="goetydelight"
 optional.update(requiem="goeticlegacy",balance="goeticlegacy",bane="goety_ladder",prison="goety_revelation",wings="goety_revelation")
-assert len(recipes)==32
+paths = dict(re.findall(r'Map.entry\("(\w+)", "(\w+)"\)', (src/"java/goetyrelics/ItemIds.java").read_text("utf8")))
+keys = {path:key for key,path in paths.items()}
+assert len(recipes)==len(keys)==32 and recipes.keys()==paths.keys()
 tab=(src/"java/goetyrelics/GoetyRelics.java").read_text("utf8").split("for(String key:List.of(",1)[1].split("))",1)[0]
 order=json.loads("["+tab+"]")
 assert set(order)==set(recipes) and len(order)==len(recipes)
@@ -109,14 +111,14 @@ for n in files:
         continue
     for v in read(n)["values"]:
         val=v if isinstance(v,str) else v["id"]
-        name=val.split(":")[1]
+        name=keys[val.split(":")[1]]
         assert v==({"id":val,"required":False} if name in optional else val)
         slots.add(name)
 assert slots==recipes.keys()
 for key,d in recipes.items():
     dep=optional.get(key)
     assert d.get("conditions",[])==([{"type":"forge:mod_loaded","modid":dep}] if dep else [])
-    assert d["result"]["item"]=="goetyrelics:"+key
+    assert d["result"]["item"]=="goetyrelics:"+paths[key]
     if key=="heart":
         assert d["activation_item"]=={"item":"minecraft:enchanted_golden_apple"}
         assert d["ingredients"]==[{"tag":"farmersdelight:feasts"}]*3+[{"item":"goety:magic_fabric"}]
@@ -127,14 +129,15 @@ for key,d in recipes.items():
         ns,id=ingredient["item"].split(":")
         assert ns in ("minecraft","goety","goetyrelics",dep)
         if ns=="goetyrelics":
-            assert id in recipes and optional.get(id) in (None,dep)
+            assert id in keys and optional.get(keys[id]) in (None,dep)
     for part in ("models/item/%.json","textures/item/%.png","textures/entity/%.png"):
-        assert "assets/goetyrelics/"+part.replace("%",key) in files
+        assert "assets/goetyrelics/"+part.replace("%",paths[key] if part.startswith("models/") else key) in files
     for lang in ("zh_cn","en_us"):
         prefix="assets/goety/patchouli_books/black_book/"+lang+"/"
         entry=read(prefix+"entries/goetyrelics/"+key+".json")
         category=read(prefix+"categories/"+entry["category"][6:]+".json")
         assert entry.get("flag")==category.get("flag")==("mod:"+dep if dep else None)
+        assert entry["icon"]=="goetyrelics:"+paths[key]
         assert entry["pages"][-1]["recipe"]=="goetyrelics:"+key
 for key in recipes:
     icon=files["assets/goetyrelics/textures/item/"+key+".png"]

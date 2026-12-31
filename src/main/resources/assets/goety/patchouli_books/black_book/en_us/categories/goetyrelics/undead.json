@@ -1,7 +1,7 @@
 {
   "name": "Necromancy",
   "description": "Use the drum to focus attacks and the flute to recall your servants.",
-  "icon": "goetyrelics:drum",
+  "icon": "goetyrelics:war_drum_of_the_legion",
   "parent": "goety:goetyrelics",
   "sortnum": 3
 }

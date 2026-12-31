@@ -2,24 +2,24 @@
   "replace": false,
   "values": [
     {
-      "id": "goetyrelics:barrage",
+      "id": "goetyrelics:burst_arrow_charm",
       "required": false
     },
-    "goetyrelics:watch",
-    "goetyrelics:flute",
-    "goetyrelics:prism",
-    "goetyrelics:ember",
+    "goetyrelics:cats_eye_watch_bell",
+    "goetyrelics:soulcallers_bone_flute",
+    "goetyrelics:prism_of_all_magic",
+    "goetyrelics:frostfire_ember",
     {
-      "id": "goetyrelics:heart",
+      "id": "goetyrelics:heart_of_gluttony",
       "required": false
     },
-    "goetyrelics:mandate",
+    "goetyrelics:underworld_mandate_lord_of_legions",
     {
-      "id": "goetyrelics:balance",
+      "id": "goetyrelics:scales_of_yin_and_yang",
       "required": false
     },
     {
-      "id": "goetyrelics:prison",
+      "id": "goetyrelics:prison_of_eternal_frost",
       "required": false
     }
   ]

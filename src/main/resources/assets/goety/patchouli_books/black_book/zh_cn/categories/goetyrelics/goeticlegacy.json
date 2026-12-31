@@ -1,7 +1,7 @@
 {
   "name": "诡厄遗物",
   "description": "将异典的力量融入遗饰。",
-  "icon": "goetyrelics:requiem",
+  "icon": "goetyrelics:scripture_of_death",
   "parent": "goety:goetyrelics",
   "sortnum": 11,
   "flag": "mod:goeticlegacy"

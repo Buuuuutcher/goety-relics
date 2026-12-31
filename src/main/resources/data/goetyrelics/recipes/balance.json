@@ -12,11 +12,11 @@
       "item": "goeticlegacy:jade_amulet"
     },
     {
-      "item": "goetyrelics:prism"
+      "item": "goetyrelics:prism_of_all_magic"
     }
   ],
   "result": {
-    "item": "goetyrelics:balance"
+    "item": "goetyrelics:scales_of_yin_and_yang"
   },
   "conditions": [
     {

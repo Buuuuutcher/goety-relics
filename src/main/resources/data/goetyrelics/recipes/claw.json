@@ -2,7 +2,7 @@
   "type": "goety:ritual",
   "ritual_type": "goety:craft",
   "activation_item": {
-    "item": "goetyrelics:ghost_ring"
+    "item": "goetyrelics:phantom_ring"
   },
   "craftType": "forge",
   "soulCost": 12,
@@ -34,6 +34,6 @@
     }
   ],
   "result": {
-    "item": "goetyrelics:claw"
+    "item": "goetyrelics:soulstealers_claw"
   }
 }

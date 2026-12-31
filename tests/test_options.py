@@ -16,7 +16,8 @@ class OptionsTest(unittest.TestCase):
         self.assertEqual(set(keys), {p.stem for p in (DATA / "recipes").glob("*.json")})
         values = json.loads((DATA / "tags/items/advancement_root.json").read_bytes())["values"]
         self.assertEqual({v if isinstance(v, str) else v["id"] for v in values},
-                         {"goetyrelics:" + key for key in keys})
+                         {json.loads((DATA / "recipes" / (key + ".json")).read_bytes())["result"]["item"]
+                          for key in keys})
         self.assertEqual(sum(isinstance(v, dict) and not v["required"] for v in values), 11)
         pages = list((DATA / "advancements").glob("*.json"))
         self.assertEqual(len(pages), 5)
