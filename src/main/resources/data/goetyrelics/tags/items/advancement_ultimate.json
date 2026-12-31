@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "goetyrelics:astral_robe",
+    "goetyrelics:astral_crown",
     "goetyrelics:mandate",
     {
       "id": "goetyrelics:eclipse",

@@ -7,6 +7,12 @@ final class FusionRules {
     private static final String PREFIX = "goetyrelics:";
     // Direct components in tooltip order. Nested components also inherit rarity.
     private static final Map<String, List<String>> PARTS = Map.ofEntries(
+        Map.entry("astral_crown", List.of("goety:frost_crown", "goety:wind_crown", "goety:storm_crown",
+            "goety:wild_crown", "goety:nether_crown", "goety:abyss_crown", "goety:void_crown",
+            "goety:nameless_crown", "goety:unholy_hat", "goety:amethyst_necklace")),
+        Map.entry("astral_robe", List.of("goety:frost_robe", "goety:wind_robe", "goety:storm_robe",
+            "goety:wild_robe", "goety:nether_robe", "goety:abyss_robe", "goety:void_robe",
+            "goety:nameless_cape", "goety:unholy_robe", "goety:geo_robe")),
         Map.entry("veil", List.of("goetyawaken:assassin_glove", "goetyawaken:dauntless_gloves")),
         Map.entry("bell", List.of("goety:grave_glove", "goety:thrash_glove")),
         Map.entry("ghost_ring", List.of()),
@@ -35,7 +41,7 @@ final class FusionRules {
     // Only these fusions stand in for their components in Goety's hasCurio checks.
     // Effects implemented by the fusion itself must not run a second time.
     private static final Set<String> PROXIES = Set.of(
-        "veil", "bell", "grasp", "eclipse", "fault", "caldera", "muster", "legion", "mandate", "barrage",
+        "astral_crown", "astral_robe", "veil", "bell", "grasp", "eclipse", "fault", "caldera", "muster", "legion", "mandate", "barrage",
         "watch", "skip", "mirror", "avarice", "bane", "prison", "wings");
     private static final Map<String, Set<String>> CONFLICTS = new HashMap<>();
     private static final Map<String, Set<String>> PROVIDERS = new HashMap<>();
@@ -52,6 +58,11 @@ final class FusionRules {
                     PROVIDERS.computeIfAbsent(part, ignored -> new HashSet<>()).add(key);
             }
         }
+        exclude(PREFIX + "astral_crown", "goety:unholy_hat_halo");
+        exclude(PREFIX + "astral_crown", "goety:necro_crown");
+        exclude(PREFIX + "astral_robe", "goety:necro_cape");
+        exclude(PREFIX + "astral_robe", "goety:frost_robe_cryo");
+        exclude(PREFIX + "astral_robe", "goety:nether_robe_warped");
         // Additional exclusions are not sources of tooltip text or powers.
         exclude(PREFIX + "mirror", "goety:illusion_robe_mirror");
         exclude(PREFIX + "codex", "goety:focus_bag");

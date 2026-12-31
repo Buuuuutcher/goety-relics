@@ -1,4 +1,22 @@
 {
+  "item.goetyrelics.astral_robe": "Astral Mantle",
+  "tip.goetyrelics.astral_robe.0": "Geomancy, Wild, Frost, Wind, Storm, Nether, Abyss, Void — Soul cost halved",
+  "tip.goetyrelics.astral_robe.1": "Servants can use their master’s Soul Energy to heal themselves",
+  "tip.goetyrelics.astral_robe.2": "Grants new abilities to certain newly summoned undead servants",
+  "tip.goetyrelics.astral_robe.3": "Fire Breath and Fireball can harm fire-immune creatures",
+  "tip.goetyrelics.astral_robe.4": "Grants immunity to fire, Burn Hex, poison, acid venom and Void Touched",
+  "tip.goetyrelics.astral_robe.5": "Grants %s freeze resistance and %s lightning spell resistance",
+  "tip.goetyrelics.astral_robe.6": "Walk on powder snow and spend Soul Energy to fall slowly without injury",
+  "tip.goetyrelics.astral_robe.7": "Improves swimming speed and underwater breathing, and halves drowning damage",
+  "tip.goetyrelics.astral_robe.8": "Grants a %s chance to dodge an attack by teleporting",
+  "tip.goetyrelics.astral_robe.9": "Piglins remain neutral",
+  "tip.goetyrelics.astral_robe.10": "Empowers specific focuses with unholy power when worn with the Astral Diadem",
+  "item.goetyrelics.astral_crown": "Astral Diadem",
+  "tip.goetyrelics.astral_crown.0": "Halves the casting time of all spells",
+  "tip.goetyrelics.astral_crown.1": "Servants persist indefinitely",
+  "tip.goetyrelics.astral_crown.2": "Grants immunity to fire and Burn Hex and reduces damage taken in the Nether by %s",
+  "tip.goetyrelics.astral_crown.3": "Endermen ignore your gaze and piglins remain neutral",
+  "tip.goetyrelics.astral_crown.4": "Empowers specific focuses with unholy power when worn with the Astral Mantle",
   "item.goetyrelics.veil": "Shadowstrike Gloves",
   "item.goetyrelics.bell": "Scythe and Hammer Gauntlet",
   "item.goetyrelics.eclipse": "Eclipse Gauntlet of Many Arts",
@@ -174,5 +192,5 @@
   "advancement.goetyrelics.legion.title": "Commander of the Dead",
   "advancement.goetyrelics.legion.description": "Obtain the Standard of No Return.",
   "advancement.goetyrelics.ultimate.title": "Supreme Relic",
-  "advancement.goetyrelics.ultimate.description": "Obtain one of these relics — Underworld Mandate · Lord of Legions, Eclipse Gauntlet of Many Arts, Scales of Yin and Yang, Scripture of Death, All Banes as One, Prison of Eternal Frost, Windborne Plumes."
+  "advancement.goetyrelics.ultimate.description": "Obtain one of these relics — Astral Diadem, Astral Mantle, Underworld Mandate · Lord of Legions, Eclipse Gauntlet of Many Arts, Scales of Yin and Yang, Scripture of Death, All Banes as One, Prison of Eternal Frost, Windborne Plumes."
 }

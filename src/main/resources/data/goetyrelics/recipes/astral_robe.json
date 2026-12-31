@@ -1,0 +1,53 @@
+{
+  "type": "goety:ritual",
+  "ritual_type": "goety:craft",
+  "activation_item": {
+    "type": "forge:nbt",
+    "item": "goety:unholy_blood",
+    "nbt": "{\"Pure\": 1b}"
+  },
+  "craftType": "magic",
+  "soulCost": 100,
+  "duration": 50,
+  "ingredients": [
+    {
+      "item": "goety:geo_robe"
+    },
+    {
+      "item": "goety:frost_robe"
+    },
+    {
+      "item": "goety:wind_robe"
+    },
+    {
+      "item": "goety:storm_robe"
+    },
+    {
+      "item": "goety:wild_robe"
+    },
+    {
+      "item": "goety:nether_robe"
+    },
+    {
+      "item": "goety:abyss_robe"
+    },
+    {
+      "item": "goety:void_robe"
+    },
+    {
+      "item": "goety:nameless_cape"
+    },
+    {
+      "item": "goety:unholy_robe"
+    },
+    {
+      "item": "goety:monstrous_core"
+    },
+    {
+      "item": "goety:soul_ruby"
+    }
+  ],
+  "result": {
+    "item": "goetyrelics:astral_robe"
+  }
+}

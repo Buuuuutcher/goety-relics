@@ -28,6 +28,10 @@ public class Wear implements ICurioRenderer{
  boolean slim=ctx.entity() instanceof net.minecraft.client.player.AbstractClientPlayer player && "slim".equals(player.m_108564_());
  var slot=feet?net.minecraft.world.entity.EquipmentSlot.FEET:head?net.minecraft.world.entity.EquipmentSlot.HEAD:net.minecraft.world.entity.EquipmentSlot.CHEST;
  boolean armor=!ctx.entity().m_6844_(slot).m_41619_();
+ if(key.equals("astral_crown") || key.equals("astral_robe")){
+  AstralWardrobe.render(key,m,ctx.entity(),buffers,p,light,c);
+  return;
+ }
  var model=pieces.computeIfAbsent(key,Wear::build);
  var buf=buffers.m_6299_(skins.computeIfAbsent(key,k->RenderType.m_110458_(new ResourceLocation("goetyrelics","textures/entity/"+k+".png"))));
  int ov=net.minecraft.client.renderer.texture.OverlayTexture.f_118083_;

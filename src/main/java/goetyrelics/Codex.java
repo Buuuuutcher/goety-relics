@@ -24,7 +24,7 @@ public final class Codex extends FocusPack {
   @Override public Rarity m_41460_(ItemStack s){return FusionStyle.rarity(this,super.m_41460_(s));}
  static final DeferredRegister<MenuType<?>> menus=DeferredRegister.create(ForgeRegistries.MENU_TYPES,"goetyrelics");
  static final RegistryObject<MenuType<Page>> type=menus.register("codex",()->IForgeMenuType.create((id,inv,b)->new Page(id,inv,ItemStack.f_41583_)));
- static final net.minecraftforge.network.simple.SimpleChannel channel=NetworkRegistry.newSimpleChannel(new ResourceLocation("goetyrelics","actions"),()->"2","2"::equals,"2"::equals);
+ static final net.minecraftforge.network.simple.SimpleChannel channel=NetworkRegistry.newSimpleChannel(new ResourceLocation("goetyrelics","actions"),()->"astral-3","astral-3"::equals,"astral-3"::equals);
  record Action(int key,int value){}
  static void init(net.minecraftforge.eventbus.api.IEventBus bus){
   menus.register(bus);

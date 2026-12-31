@@ -8,7 +8,7 @@ import net.minecraftforge.fml.ModList;
 final class Content {
     private static final List<String> BASE = List.of(
         "ghost_ring", "claw", "grasp", "bell", "fault", "muster", "legion", "watch", "drum", "pact", "flute",
-        "prism", "ember", "reins", "mandate","avarice","mirror","codex","supper");
+        "astral_crown", "astral_robe", "prism", "ember", "reins", "mandate","avarice","mirror","codex","supper");
     private static final List<String> AWAKEN = List.of(
         "veil", "eclipse", "caldera", "barrage", "skip");
 

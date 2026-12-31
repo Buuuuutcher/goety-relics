@@ -12,7 +12,7 @@ class OptionsTest(unittest.TestCase):
     def test_config_and_guide_cover_registered_items(self):
         code = (JAVA / "Rules.java").read_text("utf8")
         keys = re.findall(r'switches.put\("(\w+)"', code)
-        self.assertEqual(len(keys), 30)
+        self.assertEqual(len(keys), 32)
         self.assertEqual(set(keys), {p.stem for p in (DATA / "recipes").glob("*.json")})
         values = json.loads((DATA / "tags/items/advancement_root.json").read_bytes())["values"]
         self.assertEqual({v if isinstance(v, str) else v["id"] for v in values},
