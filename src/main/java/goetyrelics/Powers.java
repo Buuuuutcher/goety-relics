@@ -387,7 +387,8 @@ public final class Powers {
    p.m_21195_(MobEffects.f_19610_);
    var s=of(p);
    if(s.lockUntil>now(p)&&TargetingMonocleItem.isActive(item)&&p.m_9236_().m_6815_(s.lock) instanceof LivingEntity t&&Rules.allows(p,t)&&t!=p&&owner(t)!=p&&p.m_20270_(t)<=32&&p.m_142582_(t)&&!p.m_7307_(t))
-    for(var q:pets(p,32))if(q instanceof Doppelganger&&q.m_6779_(t))q.m_6710_(t);
+    for(var q:p.m_9236_().m_6443_(Doppelganger.class,p.m_20191_().m_82400_(32),
+      x->x.m_6084_()&&x.getTrueOwner()==p&&x.m_20270_(p)<=32&&x.m_6779_(t)))q.m_6710_(t);
   }
   if(key.equals("wings")&&usingWand(p))of(p);
  }
