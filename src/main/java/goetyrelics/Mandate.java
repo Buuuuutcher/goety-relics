@@ -85,10 +85,10 @@ public final class Mandate extends Seven {
   });
   bus.addListener((net.minecraftforge.event.entity.EntityJoinLevelEvent e)->{
    if(e.getLevel() instanceof ServerLevel && e.getEntity() instanceof Summoned q){
-    for(var entry:armies.entrySet()){
-     var p=entry.getKey();
-     if(p.m_9236_()==e.getLevel()&&p.m_20280_(q)<=4096){
-      var a=entry.getValue();a.known.add(q);a.nextCheck=0;
+    if(!armies.isEmpty()&&q.getTrueOwner() instanceof ServerPlayer p){
+     var a=armies.get(p);
+     if(a!=null&&p.m_9236_()==e.getLevel()&&p.m_20280_(q)<=4096){
+      a.known.add(q);a.nextCheck=0;
      }
     }
    }
@@ -174,7 +174,8 @@ public final class Mandate extends Seven {
   record Assignment(Summoned guard,long until){}
   Map<Summoned,Long> fed=new WeakHashMap<>();
   Map<Summoned,Integer> load=new IdentityHashMap<>();
-  long nextHeal,nextScan,nextReset,retry;
+  long nextHeal,nextScan,nextReset,retry,movementCheck;
+  net.minecraft.world.phys.Vec3 scanCenter;
   // Keep only targets redirected by us, separate from the short-lived load-balancing cache.
   final Map<Mob,Summoned> diverted=new WeakHashMap<>();
   @Override void order(ServerPlayer p,LivingEntity v){
@@ -185,7 +186,12 @@ public final class Mandate extends Seven {
   int cursor;
   boolean sending;
   void update(ServerPlayer p,long t){
-   if(t>=nextScan){known.addAll(pets(p,64));nextScan=t+200;}
+   if(t>=nextScan || (t>=movementCheck && scanCenter!=null && p.m_20182_().m_82554_(scanCenter)>=8)){
+    known.addAll(pets(p,64));
+    scanCenter=p.m_20182_();
+    movementCheck=t+40;
+    nextScan=t+200;
+   }
    boolean first=guards.isEmpty();
    for(var q:guards)if(!valid(p,q)){
     release(q);
@@ -195,7 +201,9 @@ public final class Mandate extends Seven {
    for(var it=known.iterator();it.hasNext();){
     var q=it.next();
     if(!q.m_6084_()||q.m_213877_()||q.m_9236_()!=p.m_9236_()||q.getTrueOwner()!=p){it.remove();continue;}
-    if(p.m_20280_(q)<=4096){guards.add(q);boost(q,true);}
+    double distanceSq=p.m_20280_(q);
+    if(distanceSq<=4096){guards.add(q);boost(q,true);}
+    else if(distanceSq>80*80)it.remove();
    }
    nextCheck=t+10;
    direct(p,t);

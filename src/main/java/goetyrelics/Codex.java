@@ -81,6 +81,14 @@ public final class Codex extends FocusPack {
     @Override public boolean m_8010_(Player p){return m_7993_()!=book&&!FocusReservation.isReserved(m_7993_());}
    });
    m_38884_(data);refresh();
+   // Vanilla already detects changes in every slot. Only a vacated focus
+   // slot can invalidate an existing shortcut, including external removals.
+   if(!book.m_41619_())m_38893_(new net.minecraft.world.inventory.ContainerListener(){
+    public void m_7934_(AbstractContainerMenu menu,int index,ItemStack stack){
+     if(index<48&&stack.m_41619_())refresh();
+    }
+    public void m_142153_(AbstractContainerMenu menu,int key,int value){}
+   });
   }
   void refresh(){
    if(book.m_41619_())return;
@@ -91,7 +99,10 @@ public final class Codex extends FocusPack {
    }
    for(int i=0;i<8;i++)data.m_8050_(i,t.m_128451_(ref(t,i)));
   }
-  @Override public void m_38946_(){refresh();super.m_38946_();}
+  @Override public void m_38946_(){
+   if(!book.m_41619_()&&data.m_6413_(8)!=book.m_41784_().m_128451_("Group"))refresh();
+   super.m_38946_();
+  }
   @Override public boolean m_6875_(Player p){
    if(book.m_41619_())return p.m_9236_().m_5776_();
    if(Fusion.worn(p,"codex")==book)return true;
@@ -120,7 +131,7 @@ public final class Codex extends FocusPack {
     return;
    }
    if(index>=0&&index<84&&m_38853_(index).m_7993_().m_41720_() instanceof Codex)return;
-   super.m_150399_(index,button,mode,p);refresh();
+   super.m_150399_(index,button,mode,p);
   }
   @Override public ItemStack m_7648_(Player p,int i){
    if((!Rules.enabled("codex")&&i>=48)||i<0||i>=84)return ItemStack.f_41583_;
